@@ -3,197 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f5ef">
-<title>Knowledge First</title>
+<meta name="theme-color" content="#f7f6fb">
+<title>Knowledge First — Product Pitch</title>
 <style>
-:root{--paper:#f7f5ef;--card:#fffefa;--ink:#25251f;--muted:#5d5b52;--accent:#7b6a9e;--line:#dedbd1;--soft:#eeebf3}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{color:var(--ink);background:var(--paper);font-family:Arial,Helvetica,sans-serif;line-height:1.48;-webkit-font-smoothing:antialiased}
-.deck{min-height:100svh;padding:24px 24px 92px;display:flex;align-items:center;justify-content:center}
-.slide{display:none;width:min(1120px,100%);min-height:min(760px,calc(100svh - 132px));margin:0 auto;padding:clamp(28px,5vw,68px);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 36px rgba(38,34,24,.045)}
-.slide.active{display:flex;flex-direction:column;justify-content:center}
-h1,h2,h3,p{margin-top:0}
-h1{max-width:900px;margin-bottom:24px;font-size:clamp(42px,6.2vw,76px);line-height:1.04;letter-spacing:-.045em;font-weight:700}
-h2{margin-bottom:32px;font-size:clamp(34px,4.5vw,54px);line-height:1.08;letter-spacing:-.035em;font-weight:700}
-h3{margin-bottom:12px;font-size:24px;line-height:1.2}
-p,li{font-size:21px;line-height:1.48}
-.intro{max-width:900px;margin-bottom:28px;font-size:clamp(23px,2.5vw,30px);line-height:1.4;color:var(--muted)}
-.small{font-size:17px;color:var(--muted)}.accent{color:var(--accent)}
-ul{margin:0;padding-left:1.25em}li{margin:0 0 20px;padding-left:5px}li:last-child{margin-bottom:0}
-.plain-list{max-width:900px}
-.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.comparison{min-height:250px;padding:30px;border:1px solid var(--line);border-radius:16px;background:#fbfaf6}
-.comparison.ours{background:var(--soft);border-color:#d9d2e6}
-.comparison p{margin:0;font-size:clamp(24px,2.7vw,34px);line-height:1.35;font-weight:600}
-.device-layout{display:grid;grid-template-columns:1fr .85fr;gap:40px;align-items:center}
-.device-layout ul li{margin-bottom:16px}
-.tablet{width:min(100%,340px);margin:0 auto;padding:13px;border:3px solid #c9c5bc;border-radius:27px;background:#e9e6de;box-shadow:0 14px 30px rgba(30,28,22,.10)}
-.tablet-screen{min-height:390px;padding:25px 17px;border-radius:16px;background:#fffefa;display:flex;flex-direction:column;justify-content:center;gap:17px}
-.tablet-heading{margin:0 0 10px;text-align:center;font-size:24px;line-height:1.2;font-weight:700}
-.tablet-button{padding:19px 12px;border:1px solid #d8d1e3;border-radius:12px;background:var(--soft);color:var(--ink);text-align:center;font-size:21px;font-weight:700}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
-.step{position:relative;min-height:245px;padding:23px 20px;border:1px solid var(--line);border-radius:15px;background:#fbfaf6}
-.step:not(:last-child)::after{content:"→";position:absolute;z-index:1;top:50%;right:-19px;transform:translateY(-50%);color:var(--accent);font-size:25px;font-weight:700}
-.step-number{display:block;margin-bottom:18px;color:var(--accent);font-size:18px;font-weight:700}
-.step p{margin:0;font-size:20px}
-.money-label{margin-bottom:22px;font-size:28px;font-weight:700}
-.later-label{margin:30px 0 16px;font-size:22px;font-weight:700}
-.last-line{margin:30px 0 0;padding:20px 22px;border-left:5px solid var(--accent);background:var(--soft);font-size:22px;font-weight:700}
-.next-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
-.next-steps{margin:0;padding-left:1.3em}.next-steps li{margin-bottom:15px}
-.unknown{padding:25px;border:1px solid #d9d2e6;border-radius:16px;background:var(--soft);align-self:stretch}
-.unknown p{margin:0;font-size:21px}
-.navigation{position:fixed;z-index:10;left:0;right:0;bottom:0;min-height:76px;padding:12px 24px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:rgba(247,245,239,.97);border-top:1px solid var(--line)}
-.nav-button{min-width:104px;padding:12px 20px;border:1px solid #cfc8dc;border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
-.nav-button:disabled{opacity:.35;cursor:default}#back{justify-self:start}#next{justify-self:end}
-.slide-number{min-width:70px;text-align:center;color:var(--muted);font-size:16px;font-variant-numeric:tabular-nums}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media(max-width:760px){
-.deck{min-height:100svh;padding:14px 12px 88px;align-items:flex-start}
-.slide{min-height:calc(100svh - 106px);padding:28px 22px;border-radius:15px}
-.slide.active{justify-content:flex-start}
-h1{font-size:clamp(39px,10vw,58px);margin-bottom:20px}h2{font-size:clamp(32px,8vw,43px);margin-bottom:24px}h3{font-size:21px}
-p,li{font-size:18px}.intro{font-size:22px}.small{font-size:16px}
-.columns,.device-layout,.next-layout{grid-template-columns:1fr}
-.comparison{min-height:auto;padding:23px}.comparison p{font-size:24px}
-.tablet{max-width:290px}.tablet-screen{min-height:300px}
-.steps{grid-template-columns:1fr;gap:12px}.step{min-height:0;padding:18px 19px}
-.step-number{margin-bottom:8px}.step p{font-size:18px}
-.step:not(:last-child)::after{content:"↓";top:auto;right:18px;bottom:-20px;transform:none;font-size:20px}
-.last-line{font-size:19px}.navigation{min-height:72px;padding:10px 12px}
-.nav-button{min-width:86px;padding:11px 14px;font-size:16px}.slide-number{min-width:58px;font-size:15px}
-}
-@media(max-width:380px){.slide{padding:24px 18px}.nav-button{min-width:76px;padding:10px 11px}.navigation{gap:6px}}
-@page{size:landscape;margin:12mm}
-@media print{
-body{background:#fff}.deck{display:block;min-height:0;padding:0}
-.slide,.slide.active{display:flex!important;width:100%;min-height:0;height:175mm;margin:0;padding:12mm;border:0;border-radius:0;box-shadow:none;break-after:page;page-break-after:always;overflow:hidden}
-.slide:last-child{break-after:auto;page-break-after:auto}.navigation{display:none!important}
-h1{font-size:42pt}h2{font-size:30pt}p,li{font-size:16pt}.small{font-size:12pt}.steps{gap:8px}.step{min-height:0}.step p{font-size:14pt}
-}
-.survey-box{margin-top:1.4rem;padding:1rem 1.2rem;border:1px solid var(--accent,#7b6a9e);border-left:5px solid var(--accent,#7b6a9e);border-radius:10px;background:#efedf4}
-.survey-box p{margin:0}
-.survey-source{margin:.45rem 0 0;font-size:.82rem;color:#66616e}
-@media(max-width:700px){.survey-box{margin-top:1rem;padding:.85rem 1rem}.survey-source{font-size:.78rem}}
-</style>
-</head>
-<body>
-<main class="deck" id="deck" aria-live="polite">
-<section class="slide active" aria-label="Slide 1">
-<h1>The good parts of the internet, for children</h1>
-<p class="intro">An affordable educational device that gives children books, knowledge and the useful parts of the internet, without the usual digital dangers.</p>
-<p class="small">Working name: Knowledge First. An early idea, starting in India.</p>
-</section>
-<section class="slide" aria-label="Slide 2">
-<h2>The problem</h2>
-<ul class="plain-list">
-<li>A child looks up a school question and ends up watching videos.</li>
-<li>Parents have to block apps, change settings and keep checking.</li>
-<li>Taking the device away also takes away the learning.</li>
-</ul>
-<div class="survey-box">
-<p>The Indian government's Economic Survey 2025–26 suggests education-only tablets as one way to protect children from harmful content online.</p>
-</div>
-<p class="survey-source">Source: Economic Survey 2025–26, Government of India</p>
-</section>
-<section class="slide" aria-label="Slide 3">
-<h2>Our idea</h2>
-<div class="columns">
-<div class="comparison"><h3>Most tablets:</h3><p>Everything is open. Parents block what they don't want.</p></div>
-<div class="comparison ours"><h3>Our tablet:</h3><p>Everything is closed. We add only what helps a child learn.</p></div>
-</div>
-</section>
-<section class="slide" aria-label="Slide 4">
-<h2>The device</h2>
-<div class="device-layout">
-<ul>
-<li>A simple Android tablet for children aged 7 to 11</li>
-<li>Target price: under ₹10,000</li>
-<li>No app store, social media, games or open video apps</li>
-<li>No camera</li>
-</ul>
-<div class="tablet" aria-label="Illustration of a tablet home screen">
-<div class="tablet-screen">
-<p class="tablet-heading">What do you want to learn today?</p>
-<div class="tablet-button">My Books</div><div class="tablet-button">Dictionary</div><div class="tablet-button">Look It Up</div>
-</div>
-</div>
-</div>
-</section>
-<section class="slide" aria-label="Slide 5">
-<h2>How a child would use it</h2>
-<div class="steps">
-<div class="step"><span class="step-number">1.</span><p>Meera, 9, is reading a book about volcanoes.</p></div>
-<div class="step"><span class="step-number">2.</span><p>She taps the word "magma" to see what it means and hear it spoken.</p></div>
-<div class="step"><span class="step-number">3.</span><p>She looks up why volcanoes erupt and finds a clear explanation.</p></div>
-<div class="step"><span class="step-number">4.</span><p>She goes back to her book.</p></div>
-</div>
-</section>
-<section class="slide" aria-label="Slide 6">
-<h2>How we keep it safe</h2>
-<ul class="plain-list">
-<li>We check every book, app and website before adding it.</li>
-<li>Search shows results only from websites we have checked.</li>
-<li>Companies cannot pay to be included.</li>
-<li>No system is perfect, so parents can report anything that looks wrong.</li>
-</ul>
-</section>
-<section class="slide" aria-label="Slide 7">
-<h2>How it could earn money</h2>
-<p class="money-label">First: Selling the tablet.</p>
-<p class="later-label">Later, as optional extras:</p>
-<ul>
-<li>A phone app for parents to manage screen time and see the tablet's location</li>
-<li>More books and learning material</li>
-<li>An AI helper that explains ideas and gives hints</li>
-</ul>
-<p class="last-line">Reading, the dictionary and search will work without a monthly fee.</p>
-</section>
-<section class="slide" aria-label="Slide 8">
-<h2>What happens next</h2>
-<div class="next-layout">
-<ol class="next-steps">
-<li>Set up ordinary tablets with books, a dictionary and safe search.</li>
-<li>Lend them to five children who already enjoy reading, for two weeks.</li>
-<li>See whether they keep choosing to use them.</li>
-<li>If they do, try it with more families and ask them to pay.</li>
-<li>Only then speak to tablet makers.</li>
-</ol>
-<div class="unknown"><p>What we don't know yet: Will children keep using it? Will parents pay? Can it be made for under ₹10,000?</p></div>
-</div>
-</section>
-</main>
-<nav class="navigation" aria-label="Slide navigation">
-<button class="nav-button" id="back" type="button" disabled>Back</button>
-<div class="slide-number" id="slideNumber">1 / 8</div>
-<button class="nav-button" id="next" type="button">Next</button>
-</nav>
+:root{--bg:#f7f6fb;--panel:#fff;--ink:#292735;--muted:#666477;--accent:#8877c7;--line:#e6e2f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+.deck{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory}.slide{min-height:100svh;padding:clamp(24px,5vw,76px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;position:relative;border-bottom:1px solid var(--line);background:linear-gradient(145deg,#fbfaff 0%,#f5f4fa 100%)}
+.wrap{width:min(1120px,100%);margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-size:.76rem;font-weight:800;margin-bottom:16px}
+h1{font-size:clamp(2.7rem,7vw,6.3rem);line-height:.98;letter-spacing:-.055em;margin:0 0 24px;max-width:1000px}h2{font-size:clamp(2rem,4.4vw,3.8rem);line-height:1.03;letter-spacing:-.04em;margin:0 0 22px}h3{font-size:clamp(1.05rem,1.8vw,1.3rem);margin:0 0 9px;color:var(--ink)}
+p{font-size:clamp(1rem,1.5vw,1.2rem);color:var(--muted);max-width:930px;margin:0 0 16px}.lead{font-size:clamp(1.2rem,2.1vw,1.65rem);color:var(--ink);max-width:950px}
+.accent{color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.2vw,25px);box-shadow:0 8px 24px rgba(65,52,105,.045)}.card p{font-size:1rem;margin:0}
+.tag{display:inline-block;border:1px solid #dcd5ef;border-radius:999px;padding:6px 11px;color:#62558e;background:#f2effa;font-size:.82rem;margin:4px 5px 0 0}
+ul{padding-left:1.2rem;margin:10px 0 0;color:var(--muted)}li{margin:8px 0;font-size:1.01rem}
+.callout{padding:14px 18px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;margin-top:22px;color:var(--ink);font-size:1.06rem;max-width:960px;box-shadow:0 8px 24px rgba(65,52,105,.04)}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:22px}.flow div{flex:1 1 145px;background:#fff;border:1px solid var(--line);padding:16px;border-radius:14px;min-width:0;box-shadow:0 6px 18px rgba(65,52,105,.035)}.flow b{display:block;margin-bottom:5px;color:var(--ink)}.flow small{color:var(--muted);font-size:.9rem}
+.note{font-size:.86rem;color:#858196;margin-top:16px}.footer{position:absolute;bottom:18px;left:clamp(24px,5vw,76px);right:clamp(24px,5vw,76px);display:flex;justify-content:space-between;color:#9995a8;font-size:.78rem;pointer-events:none}
+.controls{position:fixed;z-index:10;right:18px;bottom:18px;display:flex;gap:8px}button{background:#e9e3f7;color:#40365f;border:1px solid #d7cfee;border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(65,52,105,.08)}button:hover{background:#ddd4f1}
+.progress{position:fixed;top:0;left:0;height:4px;background:#a99bd8;width:0;z-index:20;transition:width .2s}.bigquote{font-size:clamp(1.8rem,4vw,3.35rem);font-weight:750;line-height:1.12;letter-spacing:-.035em;max-width:1020px;color:#393548}
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}.device{border:2px solid #d8d2e6;border-radius:28px;padding:14px;background:#eeebf5;max-width:320px;margin:auto;box-shadow:0 20px 55px rgba(65,52,105,.12)}
+.screen{background:#fff;color:#292735;border:1px solid #e6e2f0;border-radius:17px;min-height:360px;padding:18px}.minihead{font-weight:900;font-size:.8rem;letter-spacing:.08em;color:#62558e}.tilegrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}.tile{background:#f0eef8;border:1px solid #e4def2;border-radius:11px;padding:13px 8px;font-size:.78rem;font-weight:800;text-align:center;color:#51486c}.tile:nth-child(2){background:#f7f2e9}.tile:nth-child(3){background:#f0eff7}.tile:nth-child(4){background:#f5eff8}
+@media(max-width:700px){.slide{padding:28px 22px 62px;min-height:100svh}.grid,.grid.three,.two-col{grid-template-columns:1fr}.device{max-width:250px}.screen{min-height:300px}.footer{bottom:10px}.controls{right:10px;bottom:10px}}
+@media print{.deck{height:auto;overflow:visible}.slide{min-height:100vh;break-after:page}.controls,.progress{display:none}}
+</style></head><body><div class="progress" id="progress"></div><main class="deck" id="deck">
+<section class="slide"><div class="wrap"><div class="eyebrow">An educational device for children · India</div><h1>Give children a safer way to <span class="accent">read, learn and explore.</span></h1><p class="lead">An affordable device made for children to read books, look up information and explore useful parts of the internet — without the usual online distractions and risks.</p><div style="margin-top:28px"><span class="tag">Target price: below ₹10,000</span><span class="tag">Designed for school-age children</span><span class="tag">India-first idea</span></div><div class="callout"><b>Knowledge First</b> is a working name. The product, price and business are still being developed.</div></div><div class="footer"><span>KNOWLEDGE FIRST</span><span>01 / 10</span></div></section>
+<section class="slide"><div class="wrap"><div class="eyebrow">The idea</div><h2>What is Knowledge First?</h2><p class="bigquote">An affordable educational device for children that gives them access to books, knowledge and the useful parts of the internet, without exposing them to the usual digital dangers.</p><div class="callout"><b>More access to knowledge. Less exposure to digital dangers.</b></div><p style="margin-top:18px">Think of it as a tablet that is set up for learning from the first time a child switches it on. Parents should not have to spend hours installing apps, changing settings or checking every website.</p></div><div class="footer"><span>THE PRODUCT IDEA</span><span>02 / 10</span></div></section>
+<section class="slide"><div class="wrap"><div class="eyebrow">Why it may be needed</div><h2>Children use digital devices to learn, but the same devices expose them to distractions.</h2><div class="grid three"><div class="card"><h3>Learning is already online</h3><p>Children read digital books, search for school topics, watch explanations and use learning apps. A device can make these resources easier to reach.</p></div><div class="card"><h3>Not everything online is suitable</h3><p>A child looking up one question can come across unsuitable videos, advertising, social media, games or content meant for adults.</p></div><div class="card"><h3>Parents have to do the setup</h3><p>Many parents need to choose apps, create accounts, change settings and keep checking what their child is doing. Not every parent is comfortable doing this.</p></div></div><div class="callout">The idea is to make a device that is ready for learning, with fewer distractions and safer ways to find information.</div></div><div class="footer"><span>THE NEED</span><span>03 / 10</span></div></section>
+<section class="slide"><div class="wrap"><div class="eyebrow">How a child might use it</div><h2>Start with a book. Follow the child's questions.</h2><div class="flow"><div><b>1. Read</b><small>A child opens a story, school book, PDF or article.</small></div><div><b>2. Get curious</b><small>They find a new word, place, animal or idea they want to understand.</small></div><div><b>3. Look it up</b><small>They use a dictionary or a child-friendly search to find an explanation.</small></div><div><b>4. Learn more</b><small>They read information from suitable websites or ask a learning assistant to explain it.</small></div><div><b>5. Explore further</b><small>They discover related topics and continue learning on their own.</small></div></div><div class="callout">The device is not meant to replace books, family phones or every other screen. It gives a child a separate place for reading and learning.</div></div><div class="footer"><span>THE CHILD'S EXPERIENCE</span><span>04 / 10</span></div></section>
+<section class="slide"><div class="wrap two-col"><div><div class="eyebrow">The device</div><h2>A tablet priced below <span class="accent">₹10,000</span>.</h2><p class="lead">The plan is to start with an affordable Android tablet and set it up specifically for children's learning.</p><ul><li><b>Simple home screen:</b> children see books, dictionary, search and learning tools first.</li><li><b>Restricted app installs:</b> children cannot freely download games or social media apps.</li><li><b>No camera in the proposed design:</b> to reduce unnecessary privacy concerns.</li><li><b>Simple device lock:</b> PIN, with fingerprint only if the chosen tablet supports it.</li><li><b>Two possible versions:</b> a standard model and a model with GPS for families who want location features.</li></ul><p class="note">The price is a target, not a confirmed cost. We need supplier quotes and a working prototype to check whether it is possible.</p></div><div class="device"><div class="screen"><div class="minihead">KNOWLEDGE FIRST</div><div style="font-size:1.18rem;font-weight:900;margin-top:18px">What would you like to learn?</div><div class="tilegrid"><div class="tile">MY BOOKS</div><div class="tile">DICTIONARY</div><div class="tile">SEARCH</div><div class="tile">ASK & LEARN</div></div><div style="margin-top:20px;font-size:.72rem;color:#77738a">Example of what the home screen could look like.</div></div></div></div><div class="footer"><span>THE DEVICE</span><span>05 / 10</span></div></section>
+<section class="slide"><div class="wrap"><div class="eyebrow">What children can use</div><h2>Useful tools for reading and finding answers.</h2><div class="grid"><div class="card"><h3>Books and documents</h3><p>Children could read e-books and approved reading apps, as well as PDFs and other common document formats. We will check which apps and formats work reliably.</p></div><div class="card"><h3>Dictionary</h3><p>When a child finds a difficult word, they should be able to see its meaning, pronunciation and examples without having to leave what they are reading. Making this work across different reading apps is a technical task to test.</p></div><div class="card"><h3>Safer internet search</h3><p>Instead of unrestricted search results, the device would guide children towards selected educational websites and age-appropriate information.</p></div><div class="card"><h3>Help understanding a topic</h3><p>An AI learning helper could explain a difficult idea in simple language, suggest examples and help a child think through a question. It should not simply do their homework for them.</p></div></div><p class="note">These are planned features, not finished or tested functions. App permissions, content licences, internet filters and AI safety all need to be checked.</p></div><div class="footer"><span>LEARNING TOOLS</span><span>06 / 10</span></div></section>
+<section class="slide"><div class="wrap"><div class="eyebrow">Keeping children safer</div><h2>The device should be set up for learning, not open access to everything.</h2><div class="grid three"><div class="card"><h3>Only selected apps</h3><p>Children would use apps chosen for learning. They would not have an unrestricted app store to install any game or social media app.</p></div><div class="card"><h3>Safer search and websites</h3><p>Search should favour trusted educational sources and block or limit unsuitable websites. No filter can catch everything, so the system must be checked and improved regularly.</p></div><div class="card"><h3>Respect for privacy</h3><p>The device should collect as little personal information as possible. Any location or parent-monitoring feature must be clear, optional and properly protected.</p></div></div><div class="callout">The aim is not to spy on children or promise perfect protection. It is to reduce avoidable risks and make learning safer by default.</div></div><div class="footer"><span>SAFETY & PRIVACY</span><span>07 / 10</span></div></section>
+<section class="slide"><div class="wrap"><div class="eyebrow">Why this matters in India</div><h2>The idea is in line with a recommendation in India's Economic Survey.</h2><p class="lead">India's Economic Survey 2025–26 discusses the need for simpler devices for children, including tablets meant for education, along with limits on use and filters to reduce exposure to harmful content.</p><div class="callout"><b>What this means for Knowledge First:</b> the government has recognised the same broad need we are trying to address — helping children access educational content while reducing online risks.</div><p class="note">Source: Government of India, Economic Survey 2025–26, Chapter 11, paragraph 11.76. This is a policy recommendation, not government approval, a promise of funding or an endorsement of this product.</p></div><div class="footer"><span>INDIA POLICY CONTEXT</span><span>08 / 10</span></div></section>
+<section class="slide"><div class="wrap"><div class="eyebrow">Books, apps and learning material</div><h2>Children should have good things to read and explore.</h2><div class="grid"><div class="card"><h3>Books and stories</h3><p>We can work with publishers and look at books that are free to use legally. The aim is to offer children stories and reading material they will actually enjoy.</p></div><div class="card"><h3>School subjects</h3><p>We can include useful explanations, reference material and practice for subjects children study at school.</p></div><div class="card"><h3>Interesting topics</h3><p>Children should be able to explore science, animals, history, geography, nature, art and other subjects beyond their school lessons.</p></div><div class="card"><h3>Learning apps</h3><p>We can add suitable apps for reading, languages, maths, coding and creativity after checking their quality, cost and safety.</p></div></div><div class="callout">A publisher or app company may partner with us, but paying us should not guarantee that its material gets included. It must be useful and suitable for children.</div></div><div class="footer"><span>LEARNING CONTENT</span><span>09 / 10</span></div></section>
+<section class="slide"><div class="wrap"><div class="eyebrow">How the business could earn</div><h2>Several possible sources of income.</h2><div class="grid"><div class="card"><h3>1. Selling the device</h3><p>Families buy the standard device or the GPS version. The target selling price is below ₹10,000, subject to costs and testing.</p></div><div class="card"><h3>2. Optional parent service</h3><p>Parents may pay for extra features such as location on the GPS model, screen-time settings and remote device controls. The current idea is 12 months included, then ₹199 per month. This price needs testing.</p></div><div class="card"><h3>3. Extra learning services</h3><p>Some specialist books, courses or additional AI use could be offered as paid extras. Basic reading and learning should remain available without a subscription.</p></div><div class="card"><h3>4. Working with other organisations</h3><p>We could work with tablet makers, publishers, schools and educational app companies to make, supply or provide content for the product.</p></div></div><p class="note">These are possible income sources, not confirmed deals or proven financial results. We still need to work out manufacturing cost, support cost and whether families will pay.</p></div><div class="footer"><span>BUSINESS MODEL</span><span>10 / 10</span></div></section>
+</main><div class="controls"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">Next →</button></div>
 <script>
-(() => {
-const slides=Array.from(document.querySelectorAll(".slide"));
-const back=document.getElementById("back"),next=document.getElementById("next"),number=document.getElementById("slideNumber");
-let current=0,touchStartX=0,touchStartY=0;
-function showSlide(index){
-current=Math.max(0,Math.min(slides.length-1,index));
-slides.forEach((slide,i)=>{slide.classList.toggle("active",i===current);slide.setAttribute("aria-hidden",i===current?"false":"true");});
-number.textContent=(current+1)+" / "+slides.length;
-back.disabled=current===0;next.disabled=current===slides.length-1;
-window.scrollTo({top:0,behavior:"instant"});
-}
-back.addEventListener("click",()=>showSlide(current-1));
-next.addEventListener("click",()=>showSlide(current+1));
-document.addEventListener("keydown",event=>{
-if(event.altKey||event.ctrlKey||event.metaKey)return;
-if(["ArrowRight","ArrowDown","PageDown"].includes(event.key)){event.preventDefault();showSlide(current+1);}
-else if(["ArrowLeft","ArrowUp","PageUp"].includes(event.key)){event.preventDefault();showSlide(current-1);}
-});
-document.addEventListener("touchstart",event=>{if(!event.changedTouches.length)return;touchStartX=event.changedTouches[0].clientX;touchStartY=event.changedTouches[0].clientY;},{passive:true});
-document.addEventListener("touchend",event=>{
-if(!event.changedTouches.length)return;
-const dx=event.changedTouches[0].clientX-touchStartX,dy=event.changedTouches[0].clientY-touchStartY;
-if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)showSlide(current+(dx<0?1:-1));
-},{passive:true});
-showSlide(0);
-})();
-</script>
-</body>
-</html>
+const deck=document.getElementById('deck'),slides=[...document.querySelectorAll('.slide')],bar=document.getElementById('progress');let current=0;
+function go(n){current=Math.max(0,Math.min(slides.length-1,n));slides[current].scrollIntoView({behavior:'smooth'});bar.style.width=((current+1)/slides.length*100)+'%'}
+document.getElementById('prev').onclick=()=>go(current-1);document.getElementById('next').onclick=()=>go(current+1);
+document.addEventListener('keydown',e=>{if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(current+1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(current-1)}});
+const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){current=slides.indexOf(e.target);bar.style.width=((current+1)/slides.length*100)+'%';document.getElementById('prev').style.opacity=current===0?.4:1;document.getElementById('next').textContent=current===slides.length-1?'Top ↑':'Next →'}},{root:deck,threshold:.6});
+slides.forEach(s=>observer.observe(s));document.getElementById('next').addEventListener('click',()=>{if(current===slides.length-1)go(0)});bar.style.width=(100/slides.length)+'%';
+</script></body></html>
