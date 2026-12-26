@@ -17,11 +17,28 @@ self.addEventListener("install",event=>{
 });
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",event=>{
- const req=event.request;if(req.method!=="GET")return;
+ const req=event.request;
+ if(req.method!=="GET")return;
  const url=new URL(req.url);
  if(url.origin===self.location.origin){
   const pdfAsset=PDF_ASSETS.find(([,local])=>new URL(local,self.location.href).pathname===url.pathname);
-  event.respondWith(caches.match(req).then(cached=>cached||(pdfAsset?fetch(pdfAsset[0],{mode:"cors"}).then(res=>{if(res.ok)caches.open(CACHE_NAME).then(cache=>cache.put(req,res.clone()));return res}):fetch(req).then(res=>{if(res.ok&&req.destination!=="document"){const copy=res.clone();caches.open(CACHE_NAME).then(cache=>cache.put(req,copy))}return res})).catch(()=>{if(req.mode==="navigate")return caches.match("./index.html");return caches.match(req)})));
+  event.respondWith((async()=>{
+   const cached=await caches.match(req);
+   if(cached)return cached;
+   if(pdfAsset){
+    const response=await fetch(pdfAsset[0],{mode:"cors"});
+    if(response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(req,response.clone());}
+    return response;
+   }
+   try{
+    const response=await fetch(req);
+    if(response.ok&&req.destination!=="document"){const cache=await caches.open(CACHE_NAME);await cache.put(req,response.clone());}
+    return response;
+   }catch(error){
+    if(req.mode==="navigate")return caches.match("./index.html");
+    return caches.match(req);
+   }
+  })());
  }else if(ZIP_ASSETS.includes(url.href)){
   event.respondWith(caches.match(req).then(cached=>cached||fetch(req)));
  }
