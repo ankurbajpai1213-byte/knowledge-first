@@ -23,6 +23,7 @@ jobs:
           node --check zim-worker-loader.js
           node --check sw.js
           node tests/content-ingest-smoke.js
+          node tests/knowledge-index-smoke.js
       - name: Validate manifest and sample catalogue
         run: |
           node <<'NODE'
