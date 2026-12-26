@@ -134,3 +134,8 @@ Imported files remain in the browser's local IndexedDB library. The Connected Kn
 - The starter offline dictionary now also searches the user's indexed local books and shows matching passage snippets with a source format label and an Open source action. This remains a local lexical lookup; it is not a licensed comprehensive dictionary and does not infer definitions from context.
 - A reader request token prevents slower document extraction from an earlier book selection from replacing the currently requested book.
 - GitHub Actions static checks passed for the test fixture and importer error-message corrections (run #255). The latest dictionary/search additions are awaiting their own workflow run; browser UI, accessibility, real file imports, and airplane-mode behavior remain unverified.
+
+
+## Large-document indexing memory guard
+
+The indexer hashes imported documents up to 32 MiB to detect same-name/same-size file replacements. Larger files use a metadata fingerprint (name, size and last-modified timestamp) to avoid reading a second complete file copy into memory just for hashing. This is a deliberate memory/performance trade-off: if a large file is replaced with another file having identical metadata, the user should force a local index rebuild. This guard does not remove memory use from the actual document extraction path; large PDFs and archives still require target-browser testing.
