@@ -23,7 +23,7 @@ self.addEventListener("fetch",event=>{
  if(url.origin===self.location.origin){
   const pdfAsset=PDF_ASSETS.find(([,local])=>new URL(local,self.location.href).pathname===url.pathname);
   event.respondWith((async()=>{
-   const cached=await caches.match(req);
+   const appCache=await caches.open(CACHE_NAME);const cached=await appCache.match(req);
    if(cached)return cached;
    if(pdfAsset){
     const response=await fetch(pdfAsset[0],{mode:"cors"});
@@ -35,11 +35,14 @@ self.addEventListener("fetch",event=>{
     if(response.ok&&req.destination!=="document"){const cache=await caches.open(CACHE_NAME);await cache.put(req,response.clone());}
     return response;
    }catch(error){
-    if(req.mode==="navigate")return caches.match("./index.html");
-    return caches.match(req);
+    if(req.mode==="navigate")return appCache.match("./index.html");
+    return appCache.match(req);
    }
   })());
- }else if(PDF_ASSETS.some(([remote])=>remote===url.href)){\n  const asset=PDF_ASSETS.find(([remote])=>remote===url.href);\n  event.respondWith((async()=>{const cache=await caches.open(CACHE_NAME),local=new Request(new URL(asset[1],self.location.href)),cached=await cache.match(local);if(cached)return cached;const response=await fetch(req);if(response.ok)await cache.put(local,response.clone());return response})());\n }else if(ZIP_ASSETS.some(([remote])=>remote===url.href)){
+ }else if(PDF_ASSETS.some(([remote])=>remote===url.href)){
+  const asset=PDF_ASSETS.find(([remote])=>remote===url.href);
+  event.respondWith((async()=>{const cache=await caches.open(CACHE_NAME),local=new Request(new URL(asset[1],self.location.href)),cached=await cache.match(local);if(cached)return cached;const response=await fetch(req);if(response.ok)await cache.put(local,response.clone());return response})());
+ }else if(ZIP_ASSETS.some(([remote])=>remote===url.href)){
   event.respondWith(caches.match(req).then(cached=>cached||fetch(req)));
  }
 });
