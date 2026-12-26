@@ -1,8 +1,8 @@
-const CACHE_NAME="north-star-shell-v19";
+const CACHE_NAME="north-star-shell-v20";
 const APP_FILES=["./","./index.html","./styles.css","./offline-hub.css","./age-library.css","./age-library.js","./north-star-library-catalogue.json","./app.js","./offline-hub.js","./zim-engine-adapter.js","./zim-worker-loader.js","./knowledge-engine.js","./knowledge-index.js","./knowledge-question.js","./content-ingest.js","./knowledge-engine.css","https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","./manifest.webmanifest"];
 const PDF_ASSETS=[
- ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js","./vendor-cache/pdf.min.js"],
- ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js","./vendor-cache/pdf.worker.min.js"]
+ ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.min.js","./vendor-cache/pdf.min.js"],
+ ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.worker.min.js","./vendor-cache/pdf.worker.min.js"]
 ];
 const ZIP_ASSETS=[["https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","./vendor-cache/jszip.min.js"]]; 
 self.addEventListener("install",event=>{
@@ -15,7 +15,7 @@ self.addEventListener("install",event=>{
   await self.skipWaiting();
  })());
 });
-self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
+self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("north-star-shell-")&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",event=>{
  const req=event.request;
  if(req.method!=="GET")return;
