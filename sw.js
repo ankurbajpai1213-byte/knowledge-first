@@ -39,7 +39,7 @@ self.addEventListener("fetch",event=>{
     return caches.match(req);
    }
   })());
- }else if(ZIP_ASSETS.some(([remote])=>remote===url.href)){
+ }else if(PDF_ASSETS.some(([remote])=>remote===url.href)){\n  const asset=PDF_ASSETS.find(([remote])=>remote===url.href);\n  event.respondWith((async()=>{const cache=await caches.open(CACHE_NAME),local=new Request(new URL(asset[1],self.location.href)),cached=await cache.match(local);if(cached)return cached;const response=await fetch(req);if(response.ok)await cache.put(local,response.clone());return response})());\n }else if(ZIP_ASSETS.some(([remote])=>remote===url.href)){
   event.respondWith(caches.match(req).then(cached=>cached||fetch(req)));
  }
 });
