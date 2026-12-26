@@ -8,6 +8,8 @@ North Star is a child-first knowledge space for reading, curiosity, discovery, u
 
 - Calm, tablet-friendly home with My Books, Dictionary, Encyclopedia, Explore, and Offline Collections.
 - Import multiple PDFs and keep them in the browser's local IndexedDB library.
+- Import an extracted folder of PDFs in one action (folder picker; ZIP extraction remains a local step).
+- Age-banded sample catalogue tracks which titles are imported and offers direct Read buttons for matching local PDFs.
 - PDF reading with page navigation, zoom, last-page retention, text search, and text selection lookup.
 - Offline starter dictionary and an original cross-subject encyclopedia corpus covering science, biology, Earth, mathematics, history, and more.
 - Actionable catalogue search across dictionary definitions, encyclopedia entries, PDF titles, and imported ZIM archive names; local results navigate to their resource.
