@@ -33,6 +33,8 @@ class FakeWorker{
  assert.equal(entry.content.length,11,"article payload contains binary bytes");
  engine.close();assert.equal(engine.ready,false,"close resets engine state");
  await assert.rejects(()=>engine.articleCount(),/Open a ZIM archive first/,"closed engine refuses new requests");
+ const pendingEngine=new context.window.NorthStarZimEngine();pendingEngine.worker=new FakeWorker("./zim-worker-loader.js");pendingEngine.ready=true;
+ const pendingRequest=pendingEngine._request({action:"never-responds"});assert.equal(pendingEngine.pending.size,1,"in-flight request is tracked");pendingEngine.close();assert.equal(pendingEngine.pending.size,0,"close clears pending request tracking");await assert.rejects(()=>pendingRequest,/cancelled/,"close rejects outstanding worker request instead of leaving it waiting");
  FakeWorker.articleCount=-1;
  await assert.rejects(()=>engine.open("archive-id"),/invalid article count/,"negative article counts fail initialization");
  assert.equal(engine.ready,false,"failed initialization closes the worker");
