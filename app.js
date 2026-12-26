@@ -29,6 +29,16 @@ function showCuriosity(){if(!encyclopedia.length)return;curiosityEntry=encyclope
 $("curiosityNext")?.addEventListener("click",showCuriosity);
 $("curiosityRead")?.addEventListener("click",()=>{if(!curiosityEntry)return;$("encyclopediaSearch").value=curiosityEntry.title;showView("encyclopediaView");renderEncyclopedia(curiosityEntry.title)});
 showCuriosity();
+// Guided paths are authored sequences over existing offline encyclopedia entries.
+const learningPaths=[
+ {title:"Our place in space",intro:"Start with Earth, then zoom outward.",steps:["Earth\u0027s layers","The Moon and its phases","The Solar System","Stars and galaxies"]},
+ {title:"How life works",intro:"Explore living things, cells, and the systems that sustain life.",steps:["Cells: the building blocks of life","The human heart","The human brain","Photosynthesis","Food chains and food webs","The diversity of life"]},
+ {title:"Think like a scientist",intro:"From questions and patterns to evidence and explanations.",steps:["Patterns and algebra","Forces and motion","Sound and vibration","Electric circuits","The scientific method"]},
+ {title:"Earth in motion",intro:"Follow water, weather, oceans, and the living planet.",steps:["The water cycle","Weather and climate","The ocean","Earth\u0027s layers","Why biodiversity matters"]},
+ {title:"People and ideas",intro:"How humans record knowledge, connect, and govern.",steps:["The history of writing","Ancient trade routes","How maps represent Earth","Democracy"]}
+];
+function renderLearningPaths(){const host=$("learningPaths");if(!host)return;host.innerHTML=learningPaths.map((p,i)=>`<article class="learning-path"><div class="path-number">${String(i+1).padStart(2,"0")}</div><h2>${escapeHTML(p.title)}</h2><p>${escapeHTML(p.intro)}</p><ol>${p.steps.map((s,j)=>`<li><button type="button" data-path-topic="${escapeHTML(s)}">${escapeHTML(s)}</button></li>`).join("")}</ol></article>`).join("");host.querySelectorAll("[data-path-topic]").forEach(b=>b.addEventListener("click",()=>{const title=b.dataset.pathTopic;$("encyclopediaSearch").value=title;showView("encyclopediaView");renderEncyclopedia(title)}))}
+renderLearningPaths();
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:"id"});req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
 function tx(mode="readonly"){return db.transaction(STORE,mode).objectStore(STORE)}
 function getBooks(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
