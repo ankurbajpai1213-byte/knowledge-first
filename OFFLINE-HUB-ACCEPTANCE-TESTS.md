@@ -32,7 +32,7 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 3. Built-in dictionary and encyclopedia are tiny starter datasets, not full external collections.
 4. Browser storage quotas, persistence prompts, file import, and offline behavior vary by browser and operating system.
 5. No Android APK or native storage integration exists yet.
-6. The libzim adapter has not been exercised against a real archive yet; the upstream WASM worker files must be added under vendor/libzim and then tested in a browser.
+6. The libzim adapter has not been exercised against a real archive yet; the upstream WASM worker files are fetched, checksum-verified and cached under vendor/libzim by the setup flow; they still must be tested in a browser.
 
 ## ZIM engine offline setup and archive validation
 
