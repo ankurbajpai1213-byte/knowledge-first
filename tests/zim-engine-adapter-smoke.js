@@ -25,6 +25,7 @@ class FakeWorker{
  const engine=new context.window.NorthStarZimEngine();
  const count=await engine.open("archive-id");
  assert.equal(count,1234,"open returns article count after init");
+ assert.equal(engine.pending.size,0,"successful open leaves no pending requests");
  assert.equal((await engine.search("sample"))[0].path,"A/Sample","search results are unwrapped");
  assert.equal((await engine.suggest("sam"))[0].title,"Sample","suggestions are unwrapped");
  assert.equal((await engine.searchWithSnippets("sample"))[0].snippet,"matching passage","snippet results are unwrapped");
