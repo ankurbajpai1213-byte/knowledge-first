@@ -2,3 +2,5 @@
 .hub-result{display:block;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}.hub-result:hover,.hub-result:focus-visible{border-color:#b6aa8e;background:#fbfaf6}.hub-result small{display:block;color:var(--muted);margin-top:10px}.text-button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 9px;margin-top:10px;font-size:12px;cursor:pointer}.text-button:hover{background:#f4eee2}
 
 .zim-reader{margin-top:26px;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:16px}.zim-reader h2{margin-top:0}.zim-article{margin-top:24px;max-width:100%;overflow-wrap:anywhere;line-height:1.7}.zim-article img{max-width:100%;height:auto}.zim-article table{max-width:100%;display:block;overflow:auto}.zim-article a,.zim-article [data-zim-path]{color:#9b783e;text-decoration:underline;cursor:pointer}
+
+.readiness-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.readiness-actions button:disabled{opacity:.6;cursor:wait}
