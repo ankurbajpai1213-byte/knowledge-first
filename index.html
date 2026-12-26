@@ -29,7 +29,7 @@
 <section id="readerView" class="view reader-view">
 <div class="reader-top"><button class="back" data-view="booksView">← My Books</button><div id="readerTitle">Reader</div><button id="readerSearchToggle" class="icon-button" title="Search in book">⌕</button></div>
 <div id="readerSearch" class="reader-search hidden"><input id="bookSearch" placeholder="Search text in this book…"><span id="searchInfo"></span></div>
-<div class="reader-tools"><span id="pageLabel">PDF reader</span><div><button id="prevPage">←</button><input id="pageNumber" type="number" min="1" value="1"><span id="pageTotal">/ —</span><button id="nextPage">→</button><button id="zoomOut">−</button><button id="zoomIn">＋</button></div></div>
+<div class="reader-tools"><span id="pageLabel">PDF reader</span><div><button id="prevPage">←</button><input id="pageNumber" type="number" min="1" value="1"><span id="pageTotal">/ —</span><button id="nextPage">→</button><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="savePageBookmark" type="button">☆ Bookmark page</button></div></div><section id="readerBookmarks" class="reader-bookmarks"><p class="hint">Bookmarks are saved locally per book.</p><div id="readerBookmarkList"></div></section>
 <div class="pdf-stage"><canvas id="pdfCanvas"></canvas><div id="pdfLoading">Loading PDF…</div></div>
 <div id="selectionMenu" class="selection-menu hidden"><span id="selectedText"></span><button data-lookup="dictionary">Dictionary</button><button data-lookup="encyclopedia">Encyclopedia</button><button data-lookup="explore">Explore</button></div>
 </section>
