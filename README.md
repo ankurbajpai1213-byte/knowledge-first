@@ -73,3 +73,11 @@ Experimental prototype, not a secure child-facing production product.
 ## Experimental ZIM archive reader
 
 The Offline Collections view now connects imported OPFS ZIM archives to the libzim WebAssembly worker bridge. Open an archive to load its article count, search archive content, and open article pages. Article HTML is parsed and active scripts, forms, embedded objects, and external URLs are removed; internal links are routed back through the archive reader. The reader engine is loaded from the official OpenZIM javascript-libzim prototype distribution on first use, so initial engine setup requires internet. This integration is experimental and needs browser testing with real ZIM files, especially redirects, article paths, large archives, and offline engine cold-start.
+
+## Local full-text knowledge indexing (prototype layer)
+
+- The Connected Knowledge view now includes an **Index my PDFs locally** action.
+- It extracts selectable text from imported PDFs using the already-loaded PDF.js runtime, chunks text into passages, records source book and page spans, and stores the passage index in a separate local IndexedDB database.
+- Exact phrase search returns matching passage excerpts with book/page provenance and a button to open the source PDF. Re-indexing rebuilds the local passage store.
+- Text extraction is browser-local; PDF contents and passage index are not uploaded by this module.
+- This first pass is extractive search, not a generative model or full semantic engine. Scanned/image-only PDFs without OCR text may produce few or no passages. Browser memory, quota, PDF.js availability, and real-device testing remain constraints.
