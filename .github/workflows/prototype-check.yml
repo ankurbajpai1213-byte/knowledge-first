@@ -21,7 +21,8 @@ jobs:
           node --check age-library.js
           node --check zim-engine-adapter.js
           node --check zim-worker-loader.js
-          node --check sw.js\n          node tests/content-ingest-smoke.js
+          node --check sw.js
+          node tests/content-ingest-smoke.js
       - name: Validate manifest and sample catalogue
         run: |
           node <<'NODE'
@@ -53,6 +54,9 @@ jobs:
           grep -q 'id="knowledgeIndex"' index.html
           grep -q 'id="questionInput"' index.html
           grep -q 'knowledge-index.js' sw.js
-          grep -q 'knowledge-question.js' sw.js\n          grep -q 'content-ingest.js' index.html\n          grep -q 'content-ingest.js' sw.js\n          grep -q 'jszip.min.js' index.html
+          grep -q 'knowledge-question.js' sw.js
+          grep -q 'content-ingest.js' index.html
+          grep -q 'content-ingest.js' sw.js
+          grep -q 'jszip.min.js' index.html
           grep -q 'north-star-library-catalogue.json' sw.js
           grep -q 'id="zimReader"' index.html
