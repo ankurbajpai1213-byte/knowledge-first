@@ -28,7 +28,7 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 
 ## Known blockers / engineering follow-up
 1. PDF.js and its worker remain CDN references, but the app-shell service worker now attempts to cache both during installation. This is not equivalent to locally vendored assets; confirm the cache install succeeds online and PDF reading works after a fully offline relaunch.
-2. ZIM import writes archive bytes to OPFS and keeps metadata in IndexedDB. A worker adapter now targets OpenZIM javascript-libzim, but the matching libzim JS/WASM worker bundle is not yet vendored; article rendering, archive title/full-text search, and internal-link routing remain blocked on that engine bundle and UI integration. OPFS persistence and large-file imports require hands-on validation.
+2. ZIM import writes archive bytes to OPFS and keeps metadata in IndexedDB. A worker adapter and local JS/WASM setup flow now target OpenZIM javascript-libzim v0.95; search, article rendering and internal-link routing are wired but have not been exercised against a genuine archive. Worker startup errors now reject the request instead of waiting for the 120-second timeout. OPFS persistence and large-file imports require hands-on validation.
 3. Built-in dictionary and encyclopedia are tiny starter datasets, not full external collections.
 4. Browser storage quotas, persistence prompts, file import, and offline behavior vary by browser and operating system.
 5. No Android APK or native storage integration exists yet.
