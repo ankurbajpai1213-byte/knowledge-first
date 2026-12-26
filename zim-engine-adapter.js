@@ -14,17 +14,27 @@ class NorthStarZimEngine {
   const file=await handle.getFile();
   this.worker=new Worker(this.workerUrl);
   this.archiveId=archiveId;
-  await this._request({action:"init",files:[file]});
-  this.ready=true;
-  return this.articleCount();
+  try{
+   await this._request({action:"init",files:[file]});
+   this.ready=true;
+   return await this.articleCount();
+  }catch(err){
+   this.close();
+   throw new Error("ZIM engine initialization failed: "+err.message);
+  }
  }
  _request(payload,transfer=[]){
   if(!this.worker)return Promise.reject(new Error("ZIM worker is not running"));
   return new Promise((resolve,reject)=>{
-   const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();reject(new Error("ZIM engine timed out"))},120000);
-   channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();const data=e.data;if(data&&data.error)reject(new Error(data.error));else resolve(data)};
-   channel.port1.onmessageerror=()=>{clearTimeout(timer);reject(new Error("ZIM worker response could not be read"))};
-   try{this.worker.postMessage(payload,[channel.port2,...transfer])}catch(err){clearTimeout(timer);channel.port1.close();reject(err)}
+   const channel=new MessageChannel();
+   let settled=false;
+   const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);channel.port1.close();this.worker?.removeEventListener("error",onWorkerError);fn(value)};
+   const onWorkerError=e=>finish(reject,new Error(e.message||"ZIM worker failed to load or execute"));
+   const timer=setTimeout(()=>finish(reject,new Error("ZIM engine timed out")),120000);
+   channel.port1.onmessage=e=>{const data=e.data;if(data&&data.error)finish(reject,new Error(data.error));else finish(resolve,data)};
+   channel.port1.onmessageerror=()=>finish(reject,new Error("ZIM worker response could not be read"));
+   this.worker.addEventListener("error",onWorkerError,{once:true});
+   try{this.worker.postMessage(payload,[channel.port2,...transfer])}catch(err){finish(reject,err)}
   });
  }
  async articleCount(){if(!this.ready)throw new Error("Open a ZIM archive first");return this._request({action:"getArticleCount"})}
