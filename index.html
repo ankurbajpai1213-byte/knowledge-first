@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f6f0"><title>North Star — Knowledge, without the noise</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="offline-hub.css"><link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <div class="app-shell">
@@ -11,14 +11,15 @@
 <main>
 <section id="homeView" class="view active">
 <div class="welcome"><p class="eyebrow">YOUR KNOWLEDGE SPACE</p><h1>Where curiosity<br>finds its way.</h1><p class="sub">A quiet place to read, look things up, and follow an idea.</p></div>
-<div class="home-actions">
+<div class="catalogue-search"><span>⌕</span><input id="globalSearch" aria-label="Search all offline resources" placeholder="Search all offline knowledge and your book catalogue…"><button id="globalSearchClear" type="button">Clear</button></div><div id="globalSearchResults" class="hub-search-results results"></div><div class="home-actions">
 <button class="launch-card" data-view="booksView"><span class="tile-icon coral">▤</span><strong>My Books</strong><small>Your personal PDF library</small></button>
 <button class="launch-card" data-view="dictionaryView"><span class="tile-icon lilac">Aa</span><strong>Dictionary</strong><small>Look up words offline</small></button>
 <button class="launch-card" data-view="encyclopediaView"><span class="tile-icon green">◎</span><strong>Encyclopedia</strong><small>Discover knowledge offline</small></button>
-<button class="launch-card" data-view="exploreView"><span class="tile-icon blue">✧</span><strong>Explore</strong><small>Local knowledge and online discovery</small></button>
+<button class="launch-card" data-view="collectionsView"><span class="tile-icon gold">▦</span><strong>Offline Collections</strong><small>See what is available on this device</small></button><button class="launch-card" data-view="exploreView"><span class="tile-icon blue">✧</span><strong>Explore</strong><small>Local knowledge and online discovery</small></button>
 </div>
 <div class="home-footer"><span>Built for reading, thinking, and wondering.</span><span id="bookCount">0 books in your library</span></div>
 </section>
+<section id="collectionsView" class="view"><div class="section-head"><div><button class="back" data-view="homeView">← Home</button><p class="eyebrow">ON THIS DEVICE</p><h1>Offline Collections</h1><p class="sub">A clear inventory of local knowledge. Imported ZIM archives are stored here; the reader engine is being integrated separately.</p></div><label class="primary-button">＋ Import ZIM<input id="zimInput" type="file" accept=".zim,application/octet-stream" hidden></label></div><div id="collectionGrid" class="collection-grid"></div><div class="engine-note"><strong>About ZIM archives</strong><p>North Star can keep an archive file locally, but this prototype does not yet read articles from it. Large archives need file-backed storage and a ZIM engine; import is not yet a working encyclopedia reader.</p></div></section>
 <section id="booksView" class="view">
 <div class="section-head"><div><button class="back" data-view="homeView">← Home</button><p class="eyebrow">YOUR LIBRARY</p><h1>My Books</h1><p class="sub">PDFs are stored in this browser on this device.</p></div><label class="primary-button">＋ Add PDFs<input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple hidden></label></div>
 <div id="booksGrid" class="books-grid"></div><div id="emptyBooks" class="empty"><div class="empty-icon">▤</div><h3>Your reading shelf is empty</h3><p>Add a PDF from your computer to begin. The file stays in your browser's local storage.</p><label class="primary-button">Choose a PDF<input type="file" accept="application/pdf,.pdf" multiple hidden id="emptyInput"></label></div>
@@ -45,5 +46,5 @@
 </main><footer><span>✦ NORTH STAR</span><span>Curiosity over distraction</span></footer>
 </div>
 <div id="toast" class="toast hidden"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="app.js"></script><script src="offline-hub.js"></script>
 </body></html>
