@@ -51,12 +51,12 @@ Hands-on browser acceptance checklist: [OFFLINE-HUB-ACCEPTANCE-TESTS.md](OFFLINE
 
 ## Next engineering priorities
 
-1. Vendor a matching OpenZIM javascript-libzim worker JS/WASM bundle, then wire the adapter to a reader screen with safe article rendering and internal link handling.
-2. Validate OPFS import and archive persistence with a multi-gigabyte ZIM.
-3. Test the service worker and PDF.js with internet disconnected after installation.
-4. Add a second substantial, fully offline content pack and provenance metadata.
-5. Move from browser prototype to Android app and managed local file storage.
-6. Add backup/export and test storage quota/persistence behavior.
+1. Run genuine-browser acceptance against a real ZIM archive: engine setup, import, article count, search, redirects, article payloads, internal links, fragments, and archive images.
+2. Verify PWA installation and cold offline restart on HTTPS/localhost; confirm the full app shell and PDF.js plus its worker work offline.
+3. Exercise PDF reading with real books: page navigation, zoom, search, lookup, resume state, and bookmarks.
+4. Stress-test large ZIM/PDF storage, quota handling, OPFS persistence, and browser/device memory limits.
+5. Add a second substantial, fully offline content pack with clear provenance and content boundaries.
+6. Move from browser prototype to Android app and managed local file storage; then add backup/export and evaluate device-level reliability.
 
 ## Product principles
 
