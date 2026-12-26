@@ -20,7 +20,7 @@ jobs:
           node --check age-library.js
           node --check zim-engine-adapter.js
           node --check zim-worker-loader.js
-          node --check sw.js
+          node --check sw.js\n          node tests/content-ingest-smoke.js
       - name: Validate manifest and sample catalogue
         run: |
           node <<'NODE'
