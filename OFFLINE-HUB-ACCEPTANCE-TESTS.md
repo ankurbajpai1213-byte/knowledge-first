@@ -6,7 +6,7 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 - [ ] Install North Star as a PWA from HTTPS/localhost.
 - [ ] Launch once online, then close and relaunch in airplane mode.
 - [ ] App shell loads without network.
-- [ ] Import a text-based PDF, reopen it, page forward/back, zoom, and retain last page.
+- [ ] Import a text-based PDF, reopen it, page forward/back, zoom, and retain last page.\n- [ ] Import TXT, Markdown, HTML, EPUB, and DOCX files; confirm the supported text extraction and shelf display.\n- [ ] Run Index my books locally and confirm passages from each supported format appear with source provenance.\n- [ ] Search those indexed passages and open the source document.\n- [ ] Import a basic RTF file and verify extracted text; record formatting loss.\n- [ ] Confirm an unsupported extension is rejected with a useful message and does not enter the library.\n- [ ] Reopen a PDF after previewing an EPUB/DOCX and confirm the PDF canvas and navigation still work.
 - [ ] Import a scanned/image-only PDF and record whether rendering works; OCR is not in current scope.
 - [ ] Search inside a PDF and confirm matching page navigation.
 - [ ] Add multiple PDFs and browse the local shelf.
@@ -16,7 +16,7 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 - [ ] Remove a stored ZIM archive and confirm both OPFS bytes and IndexedDB metadata are cleared.
 - [ ] Use the built-in dictionary and starter encyclopedia offline.
 - [ ] Import a genuine ZIM archive and verify it remains stored after restart.
-- [ ] Open ZIM articles, title-search, and follow internal article links (blocked until reader engine is integrated).
+- [ ] Open ZIM articles, title-search, and follow internal article links; this is experimental and requires a real archive test.
 - [ ] Install/use a second offline resource collection and verify its contents without internet.
 - [ ] Confirm the app clearly distinguishes installed local content from online discovery.
 
@@ -44,3 +44,4 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 - Confirm catalogue imported counts update and matching titles show **Available on this device** with a Read button.
 - Confirm non-PDF files (including the legacy DOC entry) are not imported as PDFs and do not break the batch.
 - Confirm app shell cache includes age-library.css and north-star-library-catalogue.json after a fresh service-worker install.
+\n\n## Universal ingestion limitations to verify\n- EPUB extraction follows the OPF spine and extracts chapter text only; images, complex layout, tables, footnotes, and some navigation may be omitted.\n- DOCX extraction reads the main document XML; headers, footers, comments, embedded media, and layout are not preserved.\n- HTML strips script/style/navigation and extracts body text; external linked assets are not ingested.\n- Scanned PDFs need OCR, which is not included.\n- PDF.js and JSZip are CDN-loaded and opportunistically cached on online service-worker installation; cold offline installation is not supported.\n- Indexing large documents can consume substantial memory/storage; measure on the target tablet before adding local embedding models or answer generation.\n
