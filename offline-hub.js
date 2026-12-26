@@ -13,7 +13,7 @@
   const builtins=[
    {title:"North Star Dictionary",type:"Built-in word bank",status:"Available offline",detail:Object.keys(dict).length+" starter definitions"},
    {title:"North Star Encyclopedia",type:"Built-in starter articles",status:"Available offline",detail:ency.length+" starter articles"},
-   {title:"PDF Book Library",type:"Personal books",status:"Available offline after import",detail:"PDFs stored in this browser's IndexedDB"},
+   {title:"Local Book Library",type:"Personal books",status:"Available offline after import",detail:"Imported PDF, EPUB, DOCX, HTML, TXT and other supported files stored in this browser"},
    {title:"ZIM Knowledge Archives",type:"Archive reader",status:"Experimental reader available",detail:"Open local archive to search and read articles"}
   ];
   $("collectionGrid").innerHTML=[...builtins.map(x=>card(x)),...zims.map(z=>card({title:z.name,type:"ZIM archive",status:"Stored locally · open/search",detail:fmt(z.size)+" · imported "+new Date(z.added).toLocaleDateString(),id:z.id}))].join("");
