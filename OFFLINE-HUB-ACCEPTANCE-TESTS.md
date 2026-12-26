@@ -35,3 +35,12 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 - PDF file and size:
 - ZIM archive and size:
 - Result / bug notes:
+
+
+## Age-banded catalogue and folder import
+
+- Open My Books and confirm four age shelves and the sample title list load.
+- Use **Import extracted book folder** to select a folder containing the sample PDFs; confirm PDFs import without selecting each file individually.
+- Confirm catalogue imported counts update and matching titles show **Available on this device** with a Read button.
+- Confirm non-PDF files (including the legacy DOC entry) are not imported as PDFs and do not break the batch.
+- Confirm app shell cache includes age-library.css and north-star-library-catalogue.json after a fresh service-worker install.
