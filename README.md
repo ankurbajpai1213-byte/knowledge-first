@@ -60,3 +60,8 @@ Hands-on browser acceptance checklist: [OFFLINE-HUB-ACCEPTANCE-TESTS.md](OFFLINE
 - No engagement loops, streaks, or attention-maximizing feeds
 
 Experimental prototype, not a secure child-facing production product.
+
+
+## Experimental ZIM archive reader
+
+The Offline Collections view now connects imported OPFS ZIM archives to the libzim WebAssembly worker bridge. Open an archive to load its article count, search archive content, and open article pages. Article HTML is parsed and active scripts, forms, embedded objects, and external URLs are removed; internal links are routed back through the archive reader. The reader engine is loaded from the official OpenZIM javascript-libzim prototype distribution on first use, so initial engine setup requires internet. This integration is experimental and needs browser testing with real ZIM files, especially redirects, article paths, large archives, and offline engine cold-start.
