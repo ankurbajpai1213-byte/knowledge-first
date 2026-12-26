@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f6f0"><title>North Star — Knowledge, without the noise</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="offline-hub.css"><link rel="stylesheet" href="age-library.css"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="offline-hub.css"><link rel="stylesheet" href="age-library.css"><link rel="stylesheet" href="knowledge-engine.css"><link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <div class="app-shell">
@@ -15,7 +15,7 @@
 <button class="launch-card" data-view="booksView"><span class="tile-icon coral">▤</span><strong>My Books</strong><small>Your personal PDF library</small></button>
 <button class="launch-card" data-view="dictionaryView"><span class="tile-icon lilac">Aa</span><strong>Dictionary</strong><small>Look up words offline</small></button>
 <button class="launch-card" data-view="encyclopediaView"><span class="tile-icon green">◎</span><strong>Encyclopedia</strong><small>Discover knowledge offline</small></button>
-<button class="launch-card" data-view="collectionsView"><span class="tile-icon gold">▦</span><strong>Offline Collections</strong><small>See what is available on this device</small></button><button class="launch-card" data-view="exploreView"><span class="tile-icon blue">✧</span><strong>Explore</strong><small>Local knowledge and online discovery</small></button>
+<button class="launch-card" data-view="collectionsView"><span class="tile-icon gold">▦</span><strong>Offline Collections</strong><small>See what is available on this device</small></button><button class="launch-card" data-view="exploreView"><span class="tile-icon blue">✧</span><strong>Explore</strong><small>Local knowledge and online discovery</small></button><button class="launch-card" data-view="knowledgeView"><span class="tile-icon gold">⌘</span><strong>Connected Knowledge</strong><small>Follow links between books and ideas</small></button>
 </div>
 <div class="home-footer"><span>Built for reading, thinking, and wondering.</span><span id="bookCount">0 books in your library</span></div>
 </section>
@@ -43,8 +43,9 @@
 <div class="section-head"><div><button class="back" data-view="homeView">← Home</button><p class="eyebrow">FOLLOW YOUR CURIOSITY</p><h1>Explore</h1><p class="sub">Search this device's offline knowledge, or discover more online.</p></div></div>
 <div class="search-box"><span>⌕</span><input id="exploreSearch" placeholder="What would you like to explore?"><button id="exploreGo">Search</button></div><div class="explore-switch"><button class="mode active" data-mode="offline">Offline knowledge</button><button class="mode" data-mode="online">Online discovery</button></div><p id="exploreHint" class="hint">Search the local dictionary and encyclopedia. No internet required.</p><div id="exploreResults" class="results"></div>
 </section>
+<section id="knowledgeView" class="view"><div class="section-head"><div><button class="back" data-view="homeView">← Home</button><p class="eyebrow">NORTH STAR INTELLIGENCE</p><h1>Connected Knowledge</h1><p class="sub">Explore ideas across books and local resources, not only within one title.</p></div><button id="knowledgeRefresh" class="secondary-button">Refresh graph</button></div><div class="knowledge-intro"><p>This first engine builds a local topic graph from book catalogue metadata, imported book titles, and North Star starter reference content. Connections are explainable topic links, not AI-generated claims. Full-book text extraction, passage-level links, semantic search, and age-aware recommendation are planned engine layers.</p><div class="search-box"><span>⌕</span><input id="knowledgeSearch" placeholder="Search a topic, book, or concept to see connections…"></div><p id="knowledgeStatus" class="knowledge-status">Building local knowledge graph…</p></div><div id="knowledgeResults" class="results"></div></section>
 </main><footer><span>✦ NORTH STAR</span><span>Curiosity over distraction</span></footer>
 </div>
 <div id="toast" class="toast hidden"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="app.js"></script><script src="zim-engine-adapter.js"></script><script src="offline-hub.js"></script><script src="age-library.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="app.js"></script><script src="zim-engine-adapter.js"></script><script src="offline-hub.js"></script><script src="age-library.js"></script><script src="knowledge-engine.js"></script>
 </body></html>
