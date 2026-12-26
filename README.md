@@ -125,3 +125,12 @@ The My Books import flow and local full-text index now share a format adapter (c
 Imported files remain in the browser's local IndexedDB library. The Connected Knowledge index chunks extracted content into passages, preserves source title and page/chapter ordinal, stores normalized terms locally, and uses the same lexical evidence ranking and source excerpts for search and question exploration.
 
 **Format and offline caveats:** scanned PDFs need OCR (not included); complex EPUB layouts, image-only books, tables, footnotes, and formatting may not survive text extraction; RTF extraction is basic; DOCX/EPUB require JSZip. PDF.js and JSZip are currently loaded from CDN and the service worker attempts to cache them during an online install. A cold offline install cannot fetch those engines. Runtime tests across formats, large files, storage quota and target tablet performance are still required. This is not yet a semantic embedding model or a generated-answer engine.
+
+
+## Book reader and cross-reference lookup update
+
+- The section reader now preserves paragraph breaks and splits long text into reading-sized sections without intentionally cutting at arbitrary fixed character positions when a paragraph boundary is available.
+- In-book search works across PDF page text and extracted sections from EPUB, DOCX, ODT, FB2, HTML, TXT, Markdown, CSV and RTF. Search returns the matching PDF page numbers or document section ordinals and jumps to the first match.
+- The starter offline dictionary now also searches the user's indexed local books and shows matching passage snippets with a source format label and an Open source action. This remains a local lexical lookup; it is not a licensed comprehensive dictionary and does not infer definitions from context.
+- A reader request token prevents slower document extraction from an earlier book selection from replacing the currently requested book.
+- GitHub Actions static checks passed for the test fixture and importer error-message corrections (run #255). The latest dictionary/search additions are awaiting their own workflow run; browser UI, accessibility, real file imports, and airplane-mode behavior remain unverified.
