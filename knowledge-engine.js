@@ -14,8 +14,8 @@
   for(const entry of window.northStarEncyclopedia||[])nodes.push({id:"encyclopedia:"+norm(entry.title),title:entry.title,type:"ENCYCLOPEDIA",body:entry.body,topics:[...new Set([...topics(entry.title),...topics(entry.tags),...topics(entry.body)])],availability:"built-in starter resource",source:"North Star authored starter content",readable:true});
   for(const [word,definition] of Object.entries(window.northStarDictionary||{}))nodes.push({id:"dictionary:"+norm(word),title:word,type:"DICTIONARY",body:definition,topics:topics(word+" "+definition),availability:"built-in starter resource",source:"North Star authored starter content",readable:true});
   try{
-   const request=indexedDB.open("north-star-library",1);
-   const books=await new Promise((resolve,reject)=>{request.onsuccess=()=>{const db=request.result;const q=db.transaction("books").objectStore("books").getAll();q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error)};request.onerror=()=>reject(request.error)});
+   const request=indexedDB.open("north-star-library",2);
+   const books=await new Promise((resolve,reject)=>{request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains("books"))request.result.createObjectStore("books",{keyPath:"id"})};request.onsuccess=()=>{const db=request.result;const q=db.transaction("books").objectStore("books").getAll();q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error)};request.onerror=()=>reject(request.error)});
    for(const book of books)nodes.push({id:"document:"+book.id,title:book.name,type:"LOCAL DOCUMENT",topics:topics(book.name),availability:"imported on this device",source:"Local file title metadata",readable:true,bookId:book.id});
   }catch(e){}
   try{
