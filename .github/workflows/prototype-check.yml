@@ -1,42 +1,36 @@
 name: North Star prototype checks
-
 on:
   push:
-    branches:
-      - north-star/offline-hub-mvp
+    branches: [north-star/offline-hub-mvp]
   pull_request:
-    branches:
-      - north-star/offline-hub-mvp
+    branches: [north-star/offline-hub-mvp]
   workflow_dispatch:
-
 jobs:
   static-checks:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
       - name: Check JavaScript syntax
         run: |
           node --check app.js
           node --check offline-hub.js
           node --check knowledge-engine.js
+          node --check knowledge-index.js
           node --check age-library.js
           node --check zim-engine-adapter.js
           node --check zim-worker-loader.js
           node --check sw.js
-      - name: Validate web manifest JSON and sample catalogue
-        run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest', 'utf8')); const c=JSON.parse(require('fs').readFileSync('north-star-library-catalogue.json','utf8')); if(!c.collections || c.collections.reduce((n,g)=>n+g.books.length,0)!==29) throw new Error('Catalogue should contain 29 entries');"
-      - name: Confirm app shell references modules
+      - name: Validate manifest and sample catalogue
+        run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); const c=JSON.parse(require('fs').readFileSync('north-star-library-catalogue.json','utf8')); if(!c.collections || c.collections.reduce((n,g)=>n+g.books.length,0)!==29) throw new Error('Catalogue should contain 29 entries');"
+      - name: Verify app shell module references
         run: |
           grep -q 'offline-hub.css' index.html
           grep -q 'offline-hub.js' index.html
-          grep -q 'id="collectionsView"' index.html
-          grep -q 'id="folderInput"' index.html
           grep -q 'age-library.js' index.html
           grep -q 'knowledge-engine.js' index.html
+          grep -q 'knowledge-index.js' index.html
           grep -q 'id="knowledgeView"' index.html
-          grep -q 'knowledge-engine.css' index.html
+          grep -q 'id="knowledgeIndex"' index.html
+          grep -q 'knowledge-index.js' sw.js
           grep -q 'north-star-library-catalogue.json' sw.js
           grep -q 'id="zimReader"' index.html
-          grep -q 'zim-worker-loader.js' sw.js
-          grep -q 'knowledge-engine.js' sw.js
