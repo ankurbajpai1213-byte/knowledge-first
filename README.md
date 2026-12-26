@@ -29,7 +29,7 @@ North Star is a child-first knowledge space for reading, curiosity, discovery, u
 
 ## Current status — important
 
-**This is a build-in-progress, not an acceptance-tested offline product.** The UI and storage layers exist, and a libzim worker adapter is in place. The matching upstream JavaScript/WASM worker bundle is not yet vendored, and there is no North Star ZIM article-reader screen. Imported archives are not yet article-readable, internally searchable, or navigable through ZIM links.
+**This is a build-in-progress, not an acceptance-tested offline product.** The UI, local archive storage, experimental libzim worker bridge, archive search, article retrieval, sanitized article rendering, internal-link routing, and archive-local image loading are implemented in code. The official OpenZIM v0.95 JS/WASM bundle can be fetched, size/hash verified, and cached locally through the setup flow. However, these paths have not yet passed a hands-on browser test with a genuine ZIM archive; code and mock-worker checks are not proof of runtime compatibility.
 
 PDF.js is still loaded from cdnjs. The service worker now attempts to cache its script and worker at install time, but this needs a real browser test after first online install and a full offline relaunch. It is not yet equivalent to vendoring the engine locally.
 
@@ -41,7 +41,7 @@ Serve the repository over localhost (service workers and OPFS require a secure c
 
 Then open http://localhost:8000.
 
-Use a current Chromium browser for OPFS and large-file testing. Import your own PDF to test the reading flow. A genuine ZIM archive can be imported and stored, but its article reader is still pending.
+Use a current Chromium browser for OPFS and large-file testing. Import your own PDF to test the reading flow. A genuine ZIM archive can be imported and stored. The experimental reader is wired for archive article count, search, article display, internal links, and local archive images; genuine-archive browser acceptance remains pending.
 
 ## Build checks
 
