@@ -16,6 +16,7 @@ jobs:
           node --check offline-hub.js
           node --check knowledge-engine.js
           node --check knowledge-index.js
+          node --check knowledge-question.js
           node --check age-library.js
           node --check zim-engine-adapter.js
           node --check zim-worker-loader.js
@@ -29,6 +30,9 @@ jobs:
           grep -q 'age-library.js' index.html
           grep -q 'knowledge-engine.js' index.html
           grep -q 'knowledge-index.js' index.html
+          grep -q 'knowledge-question.js' index.html
+          grep -q 'id="questionInput"' index.html
+          grep -q 'knowledge-question.js' sw.js
           grep -q 'id="knowledgeView"' index.html
           grep -q 'id="knowledgeIndex"' index.html
           grep -q 'knowledge-index.js' sw.js
