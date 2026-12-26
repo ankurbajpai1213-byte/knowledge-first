@@ -5,7 +5,7 @@
  */
 class NorthStarZimEngine {
  constructor({workerUrl="./zim-worker-loader.js"}={}){
-  this.workerUrl=workerUrl;this.worker=null;this.ready=false;this.archiveId=null;
+  this.workerUrl=workerUrl;this.worker=null;this.ready=false;this.archiveId=null;this.pending=new Set();
  }
  async open(archiveId){
   if(this.worker)this.close();
@@ -31,7 +31,7 @@ class NorthStarZimEngine {
   return new Promise((resolve,reject)=>{
    const channel=new MessageChannel();
    let settled=false;
-   const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);channel.port1.close();this.worker?.removeEventListener("error",onWorkerError);this.worker?.removeEventListener("messageerror",onWorkerMessageError);fn(value)};
+   const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);channel.port1.close();this.pending.delete(cancel);this.worker?.removeEventListener("error",onWorkerError);this.worker?.removeEventListener("messageerror",onWorkerMessageError);fn(value)};const cancel=()=>finish(reject,new Error("ZIM engine request cancelled"));this.pending.add(cancel);
    const onWorkerError=e=>finish(reject,new Error(e.message||"ZIM worker failed to load or execute"));
    const onWorkerMessageError=()=>finish(reject,new Error("ZIM worker message could not be deserialized"));
    const timer=setTimeout(()=>finish(reject,new Error("ZIM engine timed out")),120000);
@@ -47,6 +47,6 @@ class NorthStarZimEngine {
  async suggest(query,maxResults=10){if(!this.ready)throw new Error("Open a ZIM archive first");const r=await this._request({action:"suggest",text:query,numResults:maxResults});return r?.suggestions||[]}
  async searchWithSnippets(query,maxResults=20){if(!this.ready)throw new Error("Open a ZIM archive first");const r=await this._request({action:"searchWithSnippets",text:query,numResults:maxResults});return r?.results||[]}
  async getEntryByPath(path,follow=true){if(!this.ready)throw new Error("Open a ZIM archive first");return this._request({action:"getEntryByPath",path,follow})}
- close(){this.worker?.terminate();this.worker=null;this.ready=false;this.archiveId=null}
+ close(){for(const cancel of Array.from(this.pending))cancel();this.pending.clear();this.worker?.terminate();this.worker=null;this.ready=false;this.archiveId=null}
 }
 window.NorthStarZimEngine=NorthStarZimEngine;
