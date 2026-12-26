@@ -33,7 +33,7 @@ class NorthStarZimEngine {
    const timer=setTimeout(()=>finish(reject,new Error("ZIM engine timed out")),120000);
    channel.port1.onmessage=e=>{const data=e.data;if(data&&data.error)finish(reject,new Error(data.error));else finish(resolve,data)};
    channel.port1.onmessageerror=()=>finish(reject,new Error("ZIM worker response could not be read"));
-   this.worker.addEventListener("error",onWorkerError,{once:true});
+   this.worker.addEventListener("error",onWorkerError,{once:true});\n   this.worker.addEventListener("messageerror",()=>finish(reject,new Error("ZIM worker message could not be deserialized")),{once:true});
    try{this.worker.postMessage(payload,[channel.port2,...transfer])}catch(err){finish(reject,err)}
   });
  }
