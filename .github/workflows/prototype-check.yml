@@ -24,6 +24,7 @@ jobs:
           node --check sw.js
           node tests/content-ingest-smoke.js
           node tests/knowledge-index-smoke.js
+          node tests/zim-engine-adapter-smoke.js
       - name: Validate manifest and sample catalogue
         run: |
           node <<'NODE'
