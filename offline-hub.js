@@ -34,7 +34,7 @@
   try{await putZim({id,name:file.name,size:file.size,added:Date.now(),storage:"OPFS"})}
   catch(err){try{await root.removeEntry(id)}catch{}throw err}
   await renderCollections();
-  alert("Archive stored locally. Use Open archive below to search and read. First use loads the open-source engine online.");
+  alert("Archive stored locally. Use Open archive below to search and read. For offline startup, first prepare the ZIM reader engine while connected using the Offline Check section.");
  }
  let zimEngine=null,zimCurrent=null;
  async function openZimArchive(id){try{if(zimEngine)zimEngine.close();zimEngine=new window.NorthStarZimEngine();zimCurrent=id;$("zimReader").classList.remove("hidden");$("zimReaderTitle").textContent=(await allZims()).find(z=>z.id===id)?.name||"ZIM archive";$("zimReaderStatus").textContent="Loading engine and archive…";const count=await zimEngine.open(id);$("zimReaderStatus").textContent=Number(count).toLocaleString()+" articles. Search above to find a page.";renderCollections();}catch(err){console.error("ZIM open failed",err);$("zimReaderStatus").textContent="Could not open archive: "+err.message+". First use needs internet for the engine; archive must be a valid ZIM."}}
