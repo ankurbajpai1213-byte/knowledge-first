@@ -15,9 +15,12 @@ class NorthStarZimEngine {
   this.worker=new Worker(this.workerUrl);
   this.archiveId=archiveId;
   try{
-   await this._request({action:"init",files:[file]});
+   const initResult=await this._request({action:"init",files:[file]});
+   if(initResult!=="runtime initialized")throw new Error("Unexpected worker initialization response: "+String(initResult));
    this.ready=true;
-   return await this.articleCount();
+   const count=await this.articleCount();
+   if(!Number.isFinite(count)||count<0)throw new Error("Worker returned an invalid article count: "+String(count));
+   return count;
   }catch(err){
    this.close();
    throw new Error("ZIM engine initialization failed: "+err.message);
@@ -28,13 +31,14 @@ class NorthStarZimEngine {
   return new Promise((resolve,reject)=>{
    const channel=new MessageChannel();
    let settled=false;
-   const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);channel.port1.close();this.worker?.removeEventListener("error",onWorkerError);fn(value)};
+   const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);channel.port1.close();this.worker?.removeEventListener("error",onWorkerError);this.worker?.removeEventListener("messageerror",onWorkerMessageError);fn(value)};
    const onWorkerError=e=>finish(reject,new Error(e.message||"ZIM worker failed to load or execute"));
+   const onWorkerMessageError=()=>finish(reject,new Error("ZIM worker message could not be deserialized"));
    const timer=setTimeout(()=>finish(reject,new Error("ZIM engine timed out")),120000);
    channel.port1.onmessage=e=>{const data=e.data;if(data&&data.error)finish(reject,new Error(data.error));else finish(resolve,data)};
    channel.port1.onmessageerror=()=>finish(reject,new Error("ZIM worker response could not be read"));
    this.worker.addEventListener("error",onWorkerError,{once:true});
-   this.worker.addEventListener("messageerror",()=>finish(reject,new Error("ZIM worker message could not be deserialized")),{once:true});
+   this.worker.addEventListener("messageerror",onWorkerMessageError,{once:true});
    try{this.worker.postMessage(payload,[channel.port2,...transfer])}catch(err){finish(reject,err)}
   });
  }
