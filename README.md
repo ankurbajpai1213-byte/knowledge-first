@@ -76,9 +76,9 @@ The Offline Collections view now connects imported OPFS ZIM archives to the libz
 
 ## Local full-text knowledge indexing (prototype layer)
 
-- The Connected Knowledge view includes an **Index my books locally** action.
+- Newly imported supported documents trigger automatic local indexing; the Connected Knowledge view also retains an **Index my books locally** action for initial/manual indexing. Existing passage records are preserved, so importing a new book does not wipe previously indexed books.
 - It uses the universal local extraction adapter for supported imported documents (PDF, EPUB, DOCX, HTML, TXT, Markdown, CSV and basic RTF), chunks text into passages, records source book and page/chapter ordinal, and stores the passage index in a separate local IndexedDB database.
-- Exact phrase search returns matching passage excerpts with book/page provenance and a button to open the source PDF. Re-indexing rebuilds the local passage store.
+- Exact phrase search returns matching passage excerpts with book/page provenance and a button to open the source PDF. The current indexer skips documents that already have passage records; a dedicated update/rebuild control and file-change fingerprinting are still needed for re-indexing modified source files.
 - Text extraction is browser-local; PDF contents and passage index are not uploaded by this module.
 - This first pass is extractive search, not a generative model or full semantic engine. Scanned/image-only PDFs without OCR text may produce few or no passages. Browser memory, quota, PDF.js availability, and real-device testing remain constraints.
 
