@@ -1,16 +1,16 @@
-const CACHE_NAME="north-star-shell-v10";
-const APP_FILES=["./","./index.html","./styles.css","./offline-hub.css","./age-library.css","./age-library.js","./north-star-library-catalogue.json","./app.js","./offline-hub.js","./zim-engine-adapter.js","./zim-worker-loader.js","./knowledge-engine.js","./knowledge-index.js","./knowledge-question.js","./knowledge-engine.css","./manifest.webmanifest"];
+const CACHE_NAME="north-star-shell-v12";
+const APP_FILES=["./","./index.html","./styles.css","./offline-hub.css","./age-library.css","./age-library.js","./north-star-library-catalogue.json","./app.js","./offline-hub.js","./zim-engine-adapter.js","./zim-worker-loader.js","./knowledge-engine.js","./knowledge-index.js","./knowledge-question.js","./content-ingest.js","./knowledge-engine.css","./manifest.webmanifest"];
 const PDF_ASSETS=[
  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
 ];
-self.addEventListener("install",event=>{
+const ZIP_ASSETS=["https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"];\nself.addEventListener("install",event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
   await cache.addAll(APP_FILES);
   // Cache the PDF engine when installing online, so already-installed app users
   // can open their local PDFs after disconnecting. Failure must not block shell install.
-  await Promise.allSettled(PDF_ASSETS.map(async url=>{const response=await fetch(url,{mode:"cors"});if(response.ok)await cache.put(url,response)}));
+  await Promise.allSettled([...PDF_ASSETS,...ZIP_ASSETS].map(async url=>{const response=await fetch(url,{mode:"cors"});if(response.ok)await cache.put(url,response)}));
   await self.skipWaiting();
  })());
 });
@@ -20,7 +20,7 @@ self.addEventListener("fetch",event=>{
  const url=new URL(req.url);
  if(url.origin===self.location.origin){
   event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(res=>{if(res.ok&&req.destination!=="document"){const copy=res.clone();caches.open(CACHE_NAME).then(cache=>cache.put(req,copy))}return res}).catch(()=>caches.match("./index.html"))));
- }else if(PDF_ASSETS.includes(url.href)){
+ }else if([...PDF_ASSETS,...ZIP_ASSETS].includes(url.href)){
   event.respondWith(caches.match(req).then(cached=>cached||fetch(req)));
  }
 });
