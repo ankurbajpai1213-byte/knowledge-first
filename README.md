@@ -4,6 +4,14 @@
 
 North Star is a child-first knowledge space for reading, curiosity, discovery, understanding, privacy, and intellectual independence—not engagement maximization or behavioural profiling.
 
+## Connected Knowledge Engine — first build
+
+- Added a Connected Knowledge screen and local graph builder.
+- Creates explainable topic links across catalogue books, imported PDF titles, starter dictionary entries, and starter encyclopedia articles.
+- Search a title or topic, expand connections, and open imported local PDFs from related nodes.
+- Connections expose their basis (shared topic tags) and provenance. Catalogue-only titles are not treated as full-text indexed.
+- This is the first graph layer, not the final intelligent engine. Next layers: full-text extraction/indexing, passage and concept entities, evidence-backed links with source snippets, semantic retrieval across books, and age-aware discovery.
+
 ## Current prototype
 
 - Calm, tablet-friendly home with My Books, Dictionary, Encyclopedia, Explore, and Offline Collections.
