@@ -23,6 +23,12 @@ const encyclopedia=[{title:"The Solar System",body:"The Solar System consists of
 {title:"The scientific method",body:"Science builds explanations from observations, measurements, and evidence. Researchers ask questions, develop hypotheses, design investigations, analyse results, and revise ideas when evidence requires it. Findings become stronger through repeatability, criticism, and independent testing.",tags:"science evidence experiment research"},
 {title:"Why biodiversity matters",body:"Biodiversity supports pollination, soil formation, nutrient cycling, clean water, and food systems. Ecosystems with varied species can sometimes respond more resiliently to disturbances. Habitat loss, pollution, climate change, and overexploitation can reduce biodiversity.",tags:"nature conservation biodiversity ecology"}];
 window.northStarDictionary=dictionary;window.northStarEncyclopedia=encyclopedia;
+// Home discovery: invite exploration without requiring imported books or connectivity.
+let curiosityEntry=null;
+function showCuriosity(){if(!encyclopedia.length)return;curiosityEntry=encyclopedia[Math.floor(Math.random()*encyclopedia.length)];const title=$("curiosityTitle"),teaser=$("curiosityTeaser");if(title)title.textContent=curiosityEntry.title;if(teaser)teaser.textContent=curiosityEntry.body.length>190?curiosityEntry.body.slice(0,187).trim()+"…":curiosityEntry.body}
+$("curiosityNext")?.addEventListener("click",showCuriosity);
+$("curiosityRead")?.addEventListener("click",()=>{if(!curiosityEntry)return;$("encyclopediaSearch").value=curiosityEntry.title;showView("encyclopediaView");renderEncyclopedia(curiosityEntry.title)});
+showCuriosity();
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:"id"});req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
 function tx(mode="readonly"){return db.transaction(STORE,mode).objectStore(STORE)}
 function getBooks(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
