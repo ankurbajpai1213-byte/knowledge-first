@@ -15,7 +15,7 @@ class NorthStarZimEngine {
   this.worker=new Worker(this.workerUrl);
   this.archiveId=archiveId;
   try{
-   const initResult=await this._request({action:"init",files:[file]});
+   const initResult=await this._request({action:"init",files:[file]},[],600000);
    if(initResult!=="runtime initialized")throw new Error("Unexpected worker initialization response: "+String(initResult));
    this.ready=true;
    const count=await this.articleCount();
@@ -26,7 +26,7 @@ class NorthStarZimEngine {
    throw new Error("ZIM engine initialization failed: "+err.message);
   }
  }
- _request(payload,transfer=[]){
+ _request(payload,transfer=[],timeoutMs=120000){
   if(!this.worker)return Promise.reject(new Error("ZIM worker is not running"));
   return new Promise((resolve,reject)=>{
    const channel=new MessageChannel();
@@ -34,7 +34,7 @@ class NorthStarZimEngine {
    const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);channel.port1.close();this.pending.delete(cancel);this.worker?.removeEventListener("error",onWorkerError);this.worker?.removeEventListener("messageerror",onWorkerMessageError);fn(value)};const cancel=()=>finish(reject,new Error("ZIM engine request cancelled"));this.pending.add(cancel);
    const onWorkerError=e=>finish(reject,new Error(e.message||"ZIM worker failed to load or execute"));
    const onWorkerMessageError=()=>finish(reject,new Error("ZIM worker message could not be deserialized"));
-   const timer=setTimeout(()=>finish(reject,new Error("ZIM engine timed out")),120000);
+   const timer=setTimeout(()=>finish(reject,new Error("ZIM engine timed out")),timeoutMs);
    channel.port1.onmessage=e=>{const data=e.data;if(data&&data.error)finish(reject,new Error(data.error));else finish(resolve,data)};
    channel.port1.onmessageerror=()=>finish(reject,new Error("ZIM worker response could not be read"));
    this.worker.addEventListener("error",onWorkerError,{once:true});
