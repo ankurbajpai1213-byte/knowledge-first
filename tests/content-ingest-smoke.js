@@ -1,5 +1,5 @@
 const fs=require("fs"),vm=require("vm"),assert=require("assert");
-const context={window:{},DOMParser:class{parseFromString(s){return {body:{innerText:s.replace(/<[^>]+>/g," "),textContent:s},documentElement:{textContent:s},title:"Test page",querySelector(){return null},querySelectorAll(){return []}}}},console};
+const removedSelectors=[];const context={window:{},DOMParser:class{parseFromString(s,type){return {body:{innerText:s.replace(/<script[\\s\\S]*?<\\/script>/gi," ").replace(/<[^>]+>/g," "),textContent:s},documentElement:{textContent:s},title:"Test page",querySelector(){return null},querySelectorAll(selector){removedSelectors.push(selector);return []}}}},console};
 vm.runInNewContext(fs.readFileSync("content-ingest.js","utf8"),context);
 (async()=>{
  const api=context.window.NorthStarIngest;
@@ -16,7 +16,7 @@ vm.runInNewContext(fs.readFileSync("content-ingest.js","utf8"),context);
  const fb2=await api.extract({name:"story.fb2",text:async()=>"<FictionBook><body><p>First line</p>\\n<p>Second line</p></body></FictionBook>"});
  assert.equal(fb2.format,"fb2");assert(fb2.pages[0].text.includes("Second line"),"FB2 text extraction should preserve content while normalizing whitespace");
  const html=await api.extract({name:"page.html",text:async()=>" <h1>Local article</h1><script>unsafe()</script><p>Visible text</p> "});
- assert.equal(html.format,"html");assert(html.pages[0].text.includes("Visible text"));
+ assert.equal(html.format,"html");assert(html.pages[0].text.includes("Visible text"));assert(removedSelectors.includes("script,style,nav,header,footer,iframe"),"HTML ingestion must remove active and navigation elements before extracting text");
  let unsupported=false;try{await api.extract({name:"archive.zip",text:async()=>""})}catch(e){unsupported=e.message.includes("Unsupported format")}
  assert(unsupported,"unsupported file formats must fail with an explicit message");
  console.log("Content ingestion smoke tests passed: TXT, Markdown, HTML, format registry, unsupported extension.");
