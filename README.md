@@ -111,3 +111,17 @@ This is **retrieval, not answer generation**: it uses keyword overlap and phrase
 ## Age-shelf browsing filter
 
 The My Books catalogue now lets users browse broad age bands using a simple shelf filter. This filter is intentionally only a way to navigate the sample catalogue; it is not a child-safety recommendation or a suitability verdict. Individual content maturity, reading difficulty, and adult-guidance assessments remain distinct fields and must be completed title by title before this can guide real child reading decisions.
+
+
+## Universal local document ingestion — build layer
+
+The My Books import flow and local full-text index now share a format adapter (content-ingest.js) so new documents can be processed through the same path instead of hand-indexing each title. Supported extraction formats are:
+- PDF with selectable text (page-aware)
+- EPUB (spine order and chapter text)
+- DOCX (document XML text)
+- HTML/XHTML (visible body text, scripts/styles/navigation removed)
+- TXT, Markdown, CSV, and basic RTF text
+
+Imported files remain in the browser's local IndexedDB library. The Connected Knowledge index chunks extracted content into passages, preserves source title and page/chapter ordinal, stores normalized terms locally, and uses the same lexical evidence ranking and source excerpts for search and question exploration.
+
+**Format and offline caveats:** scanned PDFs need OCR (not included); complex EPUB layouts, image-only books, tables, footnotes, and formatting may not survive text extraction; RTF extraction is basic; DOCX/EPUB require JSZip. PDF.js and JSZip are currently loaded from CDN and the service worker attempts to cache them during an online install. A cold offline install cannot fetch those engines. Runtime tests across formats, large files, storage quota and target tablet performance are still required. This is not yet a semantic embedding model or a generated-answer engine.
