@@ -20,7 +20,7 @@ North Star is a child-first knowledge space for reading, curiosity, discovery, u
 - Age-banded sample catalogue tracks which titles are imported and offers direct Read buttons for matching local PDFs.
 - PDF reading with page navigation, zoom, last-page retention, text search, and text selection lookup.
 - Offline starter dictionary and an original cross-subject encyclopedia corpus covering science, biology, Earth, mathematics, history, and more.
-- Actionable catalogue search across dictionary definitions, encyclopedia entries, PDF titles, and imported ZIM archive names; local results navigate to their resource.
+- Actionable home search across dictionary definitions, encyclopedia entries, imported document titles, indexed local passages, and ZIM archive names; document and passage hits open their source resource.
 - Remove imported ZIM archives from the local shelf, cleaning up OPFS content and metadata.
 - Initial OPFS-to-libzim Web Worker adapter for archive reopening, article retrieval, article counts, and search.
 - Online discovery is explicitly external; local resources are distinguished from web results.
@@ -76,7 +76,7 @@ The Offline Collections view now connects imported OPFS ZIM archives to the libz
 
 ## Local full-text knowledge indexing (prototype layer)
 
-- Newly imported supported documents trigger automatic local indexing; the Connected Knowledge view also retains an **Rebuild local index** action for initial/manual indexing. Existing passage records are preserved, so importing a new book does not wipe previously indexed books.
+- Newly imported supported documents trigger automatic local indexing; the Connected Knowledge view retains a **Rebuild local index** action for a full manual refresh. Existing passage records are preserved, so importing a new book does not wipe previously indexed books.
 - It uses the universal local extraction adapter for supported imported documents (PDF, EPUB, DOCX, HTML, TXT, Markdown, CSV and basic RTF), chunks text into passages, records source book and page/chapter ordinal, and stores the passage index in a separate local IndexedDB database.
 - Exact phrase search returns matching passage excerpts with book/page provenance and a button to open the source PDF. The current indexer skips documents that already have passage records; a dedicated update/rebuild control and file-change fingerprinting are still needed for re-indexing modified source files.
 - Text extraction is browser-local; PDF contents and passage index are not uploaded by this module.
