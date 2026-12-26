@@ -1,0 +1,29 @@
+name: North Star prototype checks
+
+on:
+  push:
+    branches:
+      - north-star/offline-hub-mvp
+  pull_request:
+    branches:
+      - north-star/offline-hub-mvp
+  workflow_dispatch:
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check offline-hub.js
+          node --check sw.js
+      - name: Validate web manifest JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest', 'utf8'))"
+      - name: Confirm app shell references hub modules
+        run: |
+          grep -q 'offline-hub.css' index.html
+          grep -q 'offline-hub.js' index.html
+          grep -q 'id="collectionsView"' index.html
