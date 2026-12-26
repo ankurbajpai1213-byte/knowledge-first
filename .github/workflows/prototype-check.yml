@@ -19,6 +19,7 @@ jobs:
         run: |
           node --check app.js
           node --check offline-hub.js
+          node --check knowledge-engine.js
           node --check age-library.js
           node --check zim-engine-adapter.js
           node --check zim-worker-loader.js
@@ -32,6 +33,9 @@ jobs:
           grep -q 'id="collectionsView"' index.html
           grep -q 'id="folderInput"' index.html
           grep -q 'age-library.js' index.html
+grep -q 'knowledge-engine.js' index.html
+grep -q 'id="knowledgeView"' index.html
+grep -q 'knowledge-engine.js' sw.js
           grep -q 'north-star-library-catalogue.json' sw.js
           grep -q 'id="zimReader"' index.html
           grep -q 'zim-worker-loader.js' sw.js
