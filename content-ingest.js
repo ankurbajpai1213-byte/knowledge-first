@@ -15,7 +15,7 @@ async function extract(file){
   return {format:"pdf",pages,title:file.name};
  }
  if(ext==="txt"||ext==="md"||ext==="markdown"||ext==="csv"||ext==="rtf"){
-  let text=await file.text();if(ext==="rtf")text=text.replace(/\par[d]?/g," ").replace(/\'[0-9a-f]{2}/gi," ").replace(/\[a-z]+-?\d* ?/gi," ").replace(/[{}]/g," ");
+  let text=await file.text();if(ext==="rtf")text=text.replace(/\\par[d]?/g," ").replace(/\\'[0-9a-f]{2}/gi," ").replace(/\\[a-z]+-?\\d* ?/gi," ").replace(/[{}]/g," ");
   return {format:ext,pages:[{page:1,text:text.replace(/\s+/g," ").trim()}],title:file.name};
  }
  if(ext==="html"||ext==="htm"||ext==="xhtml"){
