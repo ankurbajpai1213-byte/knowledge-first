@@ -1,5 +1,5 @@
-const CACHE_NAME="north-star-shell-v7";
-const APP_FILES=["./","./index.html","./styles.css","./offline-hub.css","./age-library.css","./age-library.js","./north-star-library-catalogue.json","./app.js","./offline-hub.js","./zim-engine-adapter.js","./zim-worker-loader.js","./knowledge-engine.js","./knowledge-engine.css","./manifest.webmanifest"];
+const CACHE_NAME="north-star-shell-v8";
+const APP_FILES=["./","./index.html","./styles.css","./offline-hub.css","./age-library.css","./age-library.js","./north-star-library-catalogue.json","./app.js","./offline-hub.js","./zim-engine-adapter.js","./zim-worker-loader.js","./knowledge-engine.js","./knowledge-index.js","./knowledge-engine.css","./manifest.webmanifest"];
 const PDF_ASSETS=[
  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
