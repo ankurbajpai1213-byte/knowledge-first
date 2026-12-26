@@ -1,4 +1,4 @@
-const CACHE_NAME="north-star-shell-v13";
+const CACHE_NAME="north-star-shell-v14";
 const APP_FILES=["./","./index.html","./styles.css","./offline-hub.css","./age-library.css","./age-library.js","./north-star-library-catalogue.json","./app.js","./offline-hub.js","./zim-engine-adapter.js","./zim-worker-loader.js","./knowledge-engine.js","./knowledge-index.js","./knowledge-question.js","./content-ingest.js","./knowledge-engine.css","./manifest.webmanifest"];
 const PDF_ASSETS=[
  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
