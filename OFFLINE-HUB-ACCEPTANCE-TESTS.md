@@ -10,7 +10,7 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 - [ ] Import a scanned/image-only PDF and record whether rendering works; OCR is not in current scope.
 - [ ] Search inside a PDF and confirm matching page navigation.
 - [ ] Add multiple PDFs and browse the local shelf.
-- [ ] Search catalogue for a PDF title and starter dictionary/encyclopedia terms.
+- [ ] Search catalogue for a PDF title, starter dictionary/encyclopedia terms, and imported ZIM archive titles.
 - [ ] Use the built-in dictionary and starter encyclopedia offline.
 - [ ] Import a genuine ZIM archive and verify it remains stored after restart.
 - [ ] Open ZIM articles, title-search, and follow internal article links (blocked until reader engine is integrated).
@@ -18,8 +18,8 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 - [ ] Confirm the app clearly distinguishes installed local content from online discovery.
 
 ## Known blockers / engineering follow-up
-1. PDF.js and its worker are currently referenced from cdnjs. The app shell service worker does not yet vendor/cache these dependencies as local assets; therefore PDF reading is not yet guaranteed offline on a cold start.
-2. ZIM import currently stores the archive in IndexedDB. This is a storage proof only; there is no ZIM parser, article renderer, title search, or link routing integrated yet. Large archive handling via IndexedDB is not yet validated.
+1. PDF.js and its worker remain CDN references, but the app-shell service worker now attempts to cache both during installation. This is not equivalent to locally vendored assets; confirm the cache install succeeds online and PDF reading works after a fully offline relaunch.
+2. ZIM import now writes archive bytes to OPFS and keeps metadata in IndexedDB. It still has no ZIM parser, article renderer, title search, or internal-link routing. OPFS persistence and large-file imports require hands-on validation.
 3. Built-in dictionary and encyclopedia are tiny starter datasets, not full external collections.
 4. Browser storage quotas, persistence prompts, file import, and offline behavior vary by browser and operating system.
 5. No Android APK or native storage integration exists yet.
