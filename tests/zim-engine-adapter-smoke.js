@@ -7,7 +7,7 @@ class FakeWorker{
   const p=ports[0];let result;
   switch(payload.action){
    case "init": result="runtime initialized";break;
-   case "getArticleCount":result=1234;break;
+   case "getArticleCount":result=FakeWorker.articleCount;break;
    case "search":result={results:[{title:"Sample article",path:"A/Sample",snippet:null}]};break;
    case "suggest":result={suggestions:[{title:"Sample",path:"A/Sample"}]};break;
    case "searchWithSnippets":result={results:[{title:"Sample",path:"A/Sample",snippet:"matching passage"}]};break;
@@ -19,7 +19,7 @@ class FakeWorker{
  terminate(){this.terminated=true}
 }
 (async()=>{
- const archiveFile={name:"north-star-test.zim",size:128};
+ const archiveFile={name:"north-star-test.zim",size:128};FakeWorker.articleCount=1234;
  const context={window:{},navigator:{storage:{getDirectory:async()=>({getFileHandle:async()=>({getFile:async()=>archiveFile})})}},Worker:FakeWorker,MessageChannel,URL, setTimeout,clearTimeout,console};
  vm.runInNewContext(fs.readFileSync("zim-engine-adapter.js","utf8"),context);
  const engine=new context.window.NorthStarZimEngine();
@@ -32,5 +32,9 @@ class FakeWorker{
  assert.equal(entry.mimetype,"text/html","article payload includes MIME type");
  assert.equal(entry.content.length,11,"article payload contains binary bytes");
  engine.close();assert.equal(engine.ready,false,"close resets engine state");
+ FakeWorker.articleCount=-1;
+ await assert.rejects(()=>engine.open("archive-id"),/invalid article count/,"negative article counts fail initialization");
+ assert.equal(engine.ready,false,"failed initialization closes the worker");
+ FakeWorker.articleCount=1234;
  console.log("ZIM adapter protocol smoke tests passed (mock worker only; not browser/WASM/archive acceptance).");
 })().catch(e=>{console.error(e);process.exit(1)});
