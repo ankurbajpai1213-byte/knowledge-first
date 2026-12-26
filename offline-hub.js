@@ -28,13 +28,14 @@
  async function importZim(file){
   if(!file.name.toLowerCase().endsWith(".zim"))throw new Error("Choose a .zim archive file.");
   if(!navigator.storage?.getDirectory)throw new Error("OPFS is not supported here. Use a current Chromium browser on HTTPS or localhost.");
+  if(!file.size)throw new Error("The selected archive is empty.");
+  if(navigator.storage.estimate){const estimate=await navigator.storage.estimate(),available=Math.max(0,(estimate.quota||0)-(estimate.usage||0));if(available&&file.size>available)throw new Error("Not enough browser storage space. Archive is "+fmt(file.size)+"; estimated free quota is "+fmt(available)+". Remove unused local resources or free device storage, then retry.");}
   const root=await navigator.storage.getDirectory(),id="north-star-"+crypto.randomUUID()+".zim";
-  const handle=await root.getFileHandle(id,{create:true}),writable=await handle.createWritable();
-  await writable.write(file);await writable.close();
-  try{await putZim({id,name:file.name,size:file.size,added:Date.now(),storage:"OPFS"})}
+  let handle;
+  try{handle=await root.getFileHandle(id,{create:true});const writable=await handle.createWritable();await writable.write(file);await writable.close();const saved=await handle.getFile();if(saved.size!==file.size)throw new Error("Archive write verification failed: stored size does not match selected file.");await putZim({id,name:file.name,size:saved.size,added:Date.now(),storage:"OPFS"})}
   catch(err){try{await root.removeEntry(id)}catch{}throw err}
   await renderCollections();
-  alert("Archive stored locally. Use Open archive below to search and read. For offline startup, first prepare the ZIM reader engine while connected using the Offline Check section.");
+  alert("Archive stored locally and its file size verified. Use Open archive below to search and read. For offline startup, first prepare the ZIM reader engine while connected using the Offline Check section.");
  }
  let zimEngine=null,zimCurrent=null,zimArticleHistory=[],zimCurrentArticle=null;
  async function openZimArchive(id){try{if(zimEngine)zimEngine.close();zimEngine=new window.NorthStarZimEngine();zimCurrent=id;zimCurrentArticle=null;zimArticleHistory=[];$("zimArticleBack")?.classList.add("hidden");$("zimReader").classList.remove("hidden");$("zimReaderTitle").textContent=(await allZims()).find(z=>z.id===id)?.name||"ZIM archive";$("zimReaderStatus").textContent="Loading engine and archive…";const count=await zimEngine.open(id);$("zimReaderStatus").textContent=Number(count).toLocaleString()+" articles. Search above to find a page.";renderCollections();}catch(err){console.error("ZIM open failed",err);$("zimReaderStatus").textContent="Could not open archive: "+err.message+". First use needs internet for the engine; archive must be a valid ZIM."}}
