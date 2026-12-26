@@ -4,7 +4,7 @@
  * Extraction runs in-browser and never uploads document text.
  */
 (()=>{"use strict";
-const xmlText=xml=>{const d=new DOMParser().parseFromString(xml,"application/xml");return d.documentElement?d.documentElement.textContent||"":""};
+const xmlText=xml=>{const d=new DOMParser().parseFromString(xml,"application/xml");if(d.querySelector("parsererror"))throw Error("Malformed document XML");return d.documentElement?d.documentElement.textContent||"":""};
 const zipPath=(base,href)=>{const parts=(base+"/"+decodeURIComponent(String(href||"").split("#")[0].split("?")[0])).split("/");const out=[];for(const part of parts){if(!part||part===".")continue;if(part==="..")out.pop();else out.push(part)}return out.join("/")};
 const clean=s=>String(s||"").replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&quot;/gi,'"').replace(/&#39;/gi,"'").replace(/\s+/g," ").trim();
 async function extract(file){
