@@ -32,6 +32,7 @@ class FakeWorker{
  assert.equal(entry.mimetype,"text/html","article payload includes MIME type");
  assert.equal(entry.content.length,11,"article payload contains binary bytes");
  engine.close();assert.equal(engine.ready,false,"close resets engine state");
+ await assert.rejects(()=>engine.articleCount(),/Open a ZIM archive first/,"closed engine refuses new requests");
  FakeWorker.articleCount=-1;
  await assert.rejects(()=>engine.open("archive-id"),/invalid article count/,"negative article counts fail initialization");
  assert.equal(engine.ready,false,"failed initialization closes the worker");
