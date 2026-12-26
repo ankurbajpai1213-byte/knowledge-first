@@ -1,0 +1,180 @@
+{
+  "project": "North Star",
+  "catalogueVersion": 1,
+  "description": "User-provided age-banded sample library. Age bands are discovery suggestions, not access restrictions.",
+  "sourceArchive": "books.zip",
+  "collections": [
+    {
+      "id": "age-06-09",
+      "label": "Age 06–09",
+      "books": [
+        {
+          "title": "Human Body Encyclopedia",
+          "file": "Human Body Encyclopedia.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Harry Potter and the Philosopher’s Stone",
+          "file": "01 Harry Potter and The Philosopher_s Stone.pdf",
+          "format": "pdf",
+          "note": "Suggested from about age 8"
+        },
+        {
+          "title": "Harry Potter and the Chamber of Secrets",
+          "file": "02 Harry Potter and The Chamber Of Secrets.pdf",
+          "format": "pdf",
+          "note": "Suggested from about age 8"
+        },
+        {
+          "title": "The Adventures of Tom Bombadil",
+          "file": "THE ADVENTURES OF TOM BOMBADIL.pdf",
+          "format": "pdf"
+        }
+      ]
+    },
+    {
+      "id": "age-10-12",
+      "label": "Age 10–12",
+      "books": [
+        {
+          "title": "Harry Potter and the Prisoner of Azkaban",
+          "file": "03 Harry Potter and The Prisoner Of Azkaban.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Harry Potter and the Goblet of Fire",
+          "file": "04 Harry Potter and The Goblet Of Fire.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "The Hobbit",
+          "file": "The_Hobbit.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Ask a Science Teacher: 250 Answers to Questions",
+          "file": "Ask a Science Teacher 250 Answers to Questions .pdf",
+          "format": "pdf"
+        }
+      ]
+    },
+    {
+      "id": "age-13-15",
+      "label": "Age 13–15",
+      "books": [
+        {
+          "title": "Harry Potter and the Order of the Phoenix",
+          "file": "05 Harry Potter and The Order Of The Phoenix.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Harry Potter and the Half-Blood Prince",
+          "file": "06 Harry Potter and The Half Blood Prince.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Harry Potter and the Deathly Hallows",
+          "file": "07 Harry Potter and the Deathly Hallows.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "The Fellowship of the Ring",
+          "file": "Lord of the Rings - Fellowship of the Ring.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "The Two Towers",
+          "file": "Lord of the Rings - The Two Towers.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "The Return of the King",
+          "file": "Lord of the Rings - Return of the King.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Parker Pyne, Detective",
+          "file": "Christie, Agatha - Parker Pine, Detective.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Murder at the Vicarage",
+          "file": "Murder at the Vicarage.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "The Mysterious Affair at Styles",
+          "file": "THE MYSTERIOUS AFFAIR AT STYLES.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "The Secret Adversary",
+          "file": "The Secret Adversary.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Three Blind Mice",
+          "file": "THREE BLIND MICE.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "At Bertram’s Hotel",
+          "file": "Agatha Christie - At Betram_s Hotel.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "The Mysterious Mr Quin",
+          "file": "Agatha Christie - Mysterious Mr Quin.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Bhagwat Gita",
+          "file": "Bhagwat Gita.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Chicken Soup for the Soul",
+          "file": "Chicken_Soup_For_The_Soul.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Mathematical Brain Benders",
+          "file": "Mathematical Brain Benders 2nd Miscellany of Puzzles.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Fifteen Thousand Useful Phrases",
+          "file": "Fifteen Thousand Useful Phrases - Grenville Kleiser.doc",
+          "format": "doc",
+          "note": "Legacy Word .doc; PDF reader import does not support this format yet"
+        }
+      ]
+    },
+    {
+      "id": "age-16-18",
+      "label": "Age 16–18",
+      "books": [
+        {
+          "title": "And Then There Were None",
+          "file": "Agatha Christie - And Then There Were None - 542-2342851.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "Third Girl",
+          "file": "Agatha Christie - Third Girl.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "The Silmarillion",
+          "file": "The_Silmarillion.pdf",
+          "format": "pdf"
+        },
+        {
+          "title": "The History of Middle-earth",
+          "file": "History_Of_Middle-Earth.pdf",
+          "format": "pdf"
+        }
+      ]
+    }
+  ]
+}
