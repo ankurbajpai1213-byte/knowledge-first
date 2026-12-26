@@ -18,7 +18,8 @@ async function extract(file){
   let text=await file.text();if(ext==="rtf")text=text.replace(/\\par[d]?/g," ").replace(/\\'[0-9a-f]{2}/gi," ").replace(/\\[a-z]+-?\\d* ?/gi," ").replace(/[{}]/g," ");
   return {format:ext,pages:[{page:1,text:text.replace(/\s+/g," ").trim()}],title:file.name};
  }
- if(ext==="fb2"){const xml=await file.text(),doc=new DOMParser().parseFromString(xml,"application/xml");if(doc.querySelector("parsererror"))throw Error("Malformed FictionBook XML");const text=doc.querySelector("body")?.textContent||doc.documentElement.textContent||"";return {format:"fb2",pages:[{page:1,text:text.replace(/\\s+/g," ").trim()}],title:file.name}}\n if(ext==="html"||ext==="htm"||ext==="xhtml"){
+ if(ext==="fb2"){const xml=await file.text(),doc=new DOMParser().parseFromString(xml,"application/xml");if(doc.querySelector("parsererror"))throw Error("Malformed FictionBook XML");const text=doc.querySelector("body")?.textContent||doc.documentElement.textContent||"";return {format:"fb2",pages:[{page:1,text:text.replace(/\\s+/g," ").trim()}],title:file.name}}
+ if(ext==="html"||ext==="htm"||ext==="xhtml"){
   const doc=new DOMParser().parseFromString(await file.text(),"text/html");doc.querySelectorAll("script,style,nav,header,footer,iframe").forEach(n=>n.remove());return {format:"html",pages:[{page:1,text:(doc.body?.innerText||doc.body?.textContent||"").replace(/\s+/g," ").trim()}],title:doc.title||file.name};
  }
  if(ext==="epub"||ext==="docx"||ext==="odt"){
