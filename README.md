@@ -81,3 +81,21 @@ The Offline Collections view now connects imported OPFS ZIM archives to the libz
 - Exact phrase search returns matching passage excerpts with book/page provenance and a button to open the source PDF. Re-indexing rebuilds the local passage store.
 - Text extraction is browser-local; PDF contents and passage index are not uploaded by this module.
 - This first pass is extractive search, not a generative model or full semantic engine. Scanned/image-only PDFs without OCR text may produce few or no passages. Browser memory, quota, PDF.js availability, and real-device testing remain constraints.
+
+
+## Evidence-ranked local knowledge retrieval — next engine layer
+
+The full-text index now stores unique normalized terms per passage and ranks search matches using term frequency, title relevance, and exact-phrase evidence. Search results preserve the imported book name and page span. The result view can surface passages in other books sharing indexed terms, with their own source/page provenance and a visible explanation of the lexical link. These links are a discovery aid—not proof that two passages mean the same thing or that their authors agree.
+
+The index still uses PDF.js selectable text and local IndexedDB. It is not yet a semantic embedding model, a question-answering generator, OCR, or a content-understanding system. Runtime testing is still required.
+
+## Age-aware catalogue data model
+
+Catalogue version 2 keeps a provisional broad age shelf separate from the dimensions that matter for individual book decisions:
+- `ageFrom` and `bestAgeRange`: discovery guidance, not access restriction.
+- `readingDifficulty`: language complexity / reading maturity; currently unset for sample entries.
+- `contentMaturity` and `contentNotes`: suitability concerns independent of prose difficulty.
+- `adultGuidance`: contextual support notes, separate from age or difficulty.
+- `assessmentSource` and `assessmentStatus`: provenance and whether a title has actually received an individual assessment.
+
+The 29-book prototype catalogue's broad shelf bands are explicitly marked provisional and not individually assessed. Do not treat these as substitutes for the user's detailed 134-title assessment or infer missing maturity/difficulty ratings from age band alone.
