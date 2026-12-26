@@ -22,7 +22,24 @@ jobs:
           node --check zim-worker-loader.js
           node --check sw.js
       - name: Validate manifest and sample catalogue
-        run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); const c=JSON.parse(require('fs').readFileSync('north-star-library-catalogue.json','utf8')); if(!c.collections || c.collections.reduce((n,g)=>n+g.books.length,0)!==29) throw new Error('Catalogue should contain 29 entries'); for(const g of c.collections) for(const b of g.books) { if(!b.ageAssessment || !('readingDifficulty' in b.ageAssessment) || !('contentMaturity' in b.ageAssessment) || !b.ageAssessment.assessmentStatus) throw new Error('Missing separate age/difficulty/maturity metadata: '+b.title); }"
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+          const catalogue = JSON.parse(fs.readFileSync('north-star-library-catalogue.json', 'utf8'));
+          if (!manifest.name) throw new Error('Manifest missing name');
+          if (!catalogue.collections || catalogue.collections.reduce((n, group) => n + group.books.length, 0) !== 29) {
+            throw new Error('Catalogue should contain 29 entries');
+          }
+          for (const group of catalogue.collections) {
+            for (const book of group.books) {
+              const rating = book.ageAssessment;
+              if (!rating || !('readingDifficulty' in rating) || !('contentMaturity' in rating) || !rating.assessmentStatus) {
+                throw new Error('Missing separate age/difficulty/maturity metadata: ' + book.title);
+              }
+            }
+          }
+          NODE
       - name: Verify app shell module references
         run: |
           grep -q 'offline-hub.css' index.html
@@ -31,10 +48,10 @@ jobs:
           grep -q 'knowledge-engine.js' index.html
           grep -q 'knowledge-index.js' index.html
           grep -q 'knowledge-question.js' index.html
-          grep -q 'id="questionInput"' index.html
-          grep -q 'knowledge-question.js' sw.js
           grep -q 'id="knowledgeView"' index.html
           grep -q 'id="knowledgeIndex"' index.html
+          grep -q 'id="questionInput"' index.html
           grep -q 'knowledge-index.js' sw.js
+          grep -q 'knowledge-question.js' sw.js
           grep -q 'north-star-library-catalogue.json' sw.js
           grep -q 'id="zimReader"' index.html
