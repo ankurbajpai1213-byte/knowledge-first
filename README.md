@@ -1,50 +1,50 @@
-# North Star
+# North Star — Offline Hub MVP
 
 **The good parts of the internet, without the dangers and distractions.**
 
-North Star is a child-first knowledge and learning technology project centered on reading, curiosity, discovery, understanding, privacy, and intellectual independence—not engagement maximization or behavioral profiling.
+North Star is a child-first knowledge space for reading, curiosity, discovery, understanding, privacy, and intellectual independence—not engagement maximization or behavioural profiling.
 
-## Current prototype: Engine MVP
+## Current prototype
 
-- Tablet-like home screen: **My Books**, **Dictionary**, **Encyclopedia**, **Explore**
-- Local PDF import and library persistence using browser IndexedDB
-- PDF rendering, page navigation, zoom, page position retention, and text search
-- Text selection from rendered PDF text layer
-- Context menu to send selected text to Dictionary, Encyclopedia, or Explore
-- Small local dictionary and encyclopedia starter corpus
-- Offline local search across starter content
-- Online Explore mode opens external web search and distinguishes external results
+- Calm, tablet-friendly home with My Books, Dictionary, Encyclopedia, Explore, and Offline Collections.
+- Import multiple PDFs and keep them in the browser's local IndexedDB library.
+- PDF reading with page navigation, zoom, last-page retention, text search, and text selection lookup.
+- Offline starter dictionary and an original cross-subject encyclopedia corpus covering science, biology, Earth, mathematics, history, and more.
+- Catalogue search across dictionary definitions, encyclopedia entries, PDF titles, and imported ZIM archive names.
+- Online discovery is explicitly external; local resources are distinguished from web results.
+- PWA app-shell caching and a network-state indicator.
+- Import ZIM archives into the browser's Origin Private File System (OPFS); metadata is stored in IndexedDB.
 
-## Try it
+## Current status — important
 
-GitHub Pages (once published): https://ankurbajpai1213-byte.github.io/knowledge-first/
+**This is a build-in-progress, not an acceptance-tested offline product.** The UI and storage layers exist, but the ZIM engine is not integrated: imported archives are not yet article-readable, title-searchable by their internal article index, or navigable through ZIM links.
 
-The prototype is static. PDF.js currently loads from a CDN, so the first PDF renderer load requires internet. Imported PDFs and starter knowledge are stored/available locally in the browser, but reliable fully-offline operation requires vendoring PDF.js assets and testing service-worker caching. This is a planned engineering step.
+PDF.js is still loaded from cdnjs. The service worker now attempts to cache its script and worker at install time, but this needs a real browser test after first online install and a full offline relaunch. It is not yet equivalent to vendoring the engine locally.
 
-## Local PDF storage
+The dictionary and encyclopedia are original starter content, not a comprehensive licensed reference collection. No Android APK, native storage layer, production parental controls, child account, or device lockdown exists yet.
 
-PDFs are stored in IndexedDB in the browser profile on the device where imported. They are not uploaded by this app. Clearing browser site data can delete this library. This is a prototype storage model, not managed backup or sync.
+## Run locally
 
-## Known limitations
+Serve the repository over localhost (service workers and OPFS require a secure context; localhost qualifies). For example, run the command: python -m http.server 8000
 
-- Dictionary and encyclopedia are small demonstration datasets, not comprehensive reference works.
-- No licensed dictionary or encyclopedia corpus is included.
-- PDF search scans pages on demand; it is not yet indexed.
-- PDF rendering currently depends on PDF.js CDN.
-- Online discovery is plain external search, not a child-safe search service.
-- No production parental controls, content moderation, child account, or device lockdown.
-- UI is functional scaffolding; design refinement comes later.
-- Not a production-secure or certified child-safe product.
+Then open http://localhost:8000.
+
+Use a current Chromium browser for OPFS and large-file testing. Import your own PDF to test the reading flow. A genuine ZIM archive can be imported and stored, but its article reader is still pending.
+
+## Build checks
+
+GitHub Actions runs JavaScript syntax checks for app.js, offline-hub.js, and sw.js, validates the web manifest, and verifies that the main app shell references the offline hub modules.
+
+Hands-on browser acceptance checklist: [OFFLINE-HUB-ACCEPTANCE-TESTS.md](OFFLINE-HUB-ACCEPTANCE-TESTS.md)
 
 ## Next engineering priorities
 
-1. Vendor PDF.js locally and add service worker for reliable offline app-shell operation.
-2. Build searchable indexed local knowledge with source metadata.
-3. Evaluate legally reusable dictionary and encyclopedia content.
-4. Add reader text layer, selection positioning, annotations, bookmarks, and progress.
-5. Add import/export backup for local library and content database.
-6. Separate modules and prepare Android packaging/device integration.
-7. Establish content provenance, licensing, and child-safety evaluation before deployment.
+1. Integrate a ZIM reader engine into North Star's reader/navigation surface.
+2. Validate OPFS import and archive persistence with a multi-gigabyte ZIM.
+3. Test the service worker and PDF.js with internet disconnected after installation.
+4. Add a second substantial, fully offline content pack and provenance metadata.
+5. Move from browser prototype to Android app and managed local file storage.
+6. Add backup/export and test storage quota/persistence behavior.
 
 ## Product principles
 
