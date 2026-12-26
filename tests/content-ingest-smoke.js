@@ -18,7 +18,7 @@ vm.runInNewContext(fs.readFileSync("content-ingest.js","utf8"),context);
  assert.equal(fb2.format,"fb2");assert(fb2.pages[0].text.includes("Second line"),"FB2 text extraction should preserve content while normalizing whitespace");
  const html=await api.extract({name:"page.html",text:async()=>" <h1>Local article</h1><script>unsafe()</script><p>Visible text</p> "});
  assert.equal(html.format,"html");assert(html.pages[0].text.includes("Visible text"));assert(removedSelectors.includes("script,style,nav,header,footer,iframe,form"),"HTML ingestion must select active, navigation, and form elements for removal");assert(removedNodes.length===7,"HTML ingestion must remove each unsafe/navigation/form element");
- let unsupported=false;try{await api.extract({name:"archive.zip",text:async()=>""})}catch(e){unsupported=e.message.includes("Unsupported format")}
+ let unsupported=false;try{await api.extract({name:"archive.zip",text:async()=>""})}catch(e){unsupported=e.message.includes("Unsupported file type")}
  assert(unsupported,"unsupported file formats must fail with an explicit message");
  console.log("Content ingestion smoke tests passed: TXT, Markdown, HTML, format registry, unsupported extension.");
 })().catch(e=>{console.error(e);process.exit(1)});
