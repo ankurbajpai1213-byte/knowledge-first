@@ -28,9 +28,9 @@ class NorthStarZimEngine {
   });
  }
  async articleCount(){if(!this.ready)throw new Error("Open a ZIM archive first");return this._request({action:"getArticleCount"})}
- async search(query,maxResults=30){if(!this.ready)throw new Error("Open a ZIM archive first");return this._request({action:"search",text:query,numResults:maxResults})}
- async suggest(query,maxResults=10){if(!this.ready)throw new Error("Open a ZIM archive first");return this._request({action:"suggest",text:query,numResults:maxResults})}
- async searchWithSnippets(query,maxResults=20){if(!this.ready)throw new Error("Open a ZIM archive first");return this._request({action:"searchWithSnippets",text:query,numResults:maxResults})}
+ async search(query,maxResults=30){if(!this.ready)throw new Error("Open a ZIM archive first");const r=await this._request({action:"search",text:query,numResults:maxResults});return r?.results||[]}
+ async suggest(query,maxResults=10){if(!this.ready)throw new Error("Open a ZIM archive first");const r=await this._request({action:"suggest",text:query,numResults:maxResults});return r?.suggestions||[]}
+ async searchWithSnippets(query,maxResults=20){if(!this.ready)throw new Error("Open a ZIM archive first");const r=await this._request({action:"searchWithSnippets",text:query,numResults:maxResults});return r?.results||[]}
  async getEntryByPath(path,follow=true){if(!this.ready)throw new Error("Open a ZIM archive first");return this._request({action:"getEntryByPath",path,follow})}
  close(){this.worker?.terminate();this.worker=null;this.ready=false;this.archiveId=null}
 }
