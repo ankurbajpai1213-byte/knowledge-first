@@ -16,7 +16,7 @@ jobs:
           node --check offline-hub.js
           node --check knowledge-engine.js
           node --check knowledge-index.js
-          node --check knowledge-question.js
+          node --check knowledge-question.js\n          node --check content-ingest.js
           node --check age-library.js
           node --check zim-engine-adapter.js
           node --check zim-worker-loader.js
@@ -52,6 +52,6 @@ jobs:
           grep -q 'id="knowledgeIndex"' index.html
           grep -q 'id="questionInput"' index.html
           grep -q 'knowledge-index.js' sw.js
-          grep -q 'knowledge-question.js' sw.js
+          grep -q 'knowledge-question.js' sw.js\n          grep -q 'content-ingest.js' index.html\n          grep -q 'content-ingest.js' sw.js\n          grep -q 'jszip.min.js' index.html
           grep -q 'north-star-library-catalogue.json' sw.js
           grep -q 'id="zimReader"' index.html
