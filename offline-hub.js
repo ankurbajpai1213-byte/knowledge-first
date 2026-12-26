@@ -56,7 +56,7 @@
   for(const [w,d] of Object.entries(window.northStarDictionary||{}))if((w+" "+d).toLowerCase().includes(q))rows.push({type:"DICTIONARY",title:w,body:d});
   for(const x of window.northStarEncyclopedia||[])if((x.title+" "+x.body+" "+x.tags).toLowerCase().includes(q))rows.push({type:"ENCYCLOPEDIA",title:x.title,body:x.body});
   try{for(const b of await getBooks())if(b.name.toLowerCase().includes(q))rows.push({type:"LOCAL DOCUMENT",title:b.name,body:"Saved locally · "+(b.format||"PDF").toUpperCase()+" · last page "+(b.lastPage||1),id:b.id})}catch(err){console.warn("PDF catalogue search:",err)}
-  try{for(const z of await allZims())if(z.name.toLowerCase().includes(q))rows.push({type:"ZIM ARCHIVE",title:z.name,body:"Stored locally · article reader integration pending",id:z.id})}catch(err){console.warn("ZIM catalogue search:",err)}
+  try{for(const z of await allZims())if(z.name.toLowerCase().includes(q))rows.push({type:"ZIM ARCHIVE",title:z.name,body:"Stored locally · open/search experimentally",id:z.id})}catch(err){console.warn("ZIM catalogue search:",err)}
   try{if(window.NorthStarFullText){const hits=await window.NorthStarFullText.searchText(query);for(const p of hits.slice(0,6))rows.push({type:"LOCAL PASSAGE",title:p.title+" · page/chapter "+p.pageFrom,body:p.text.slice(0,420),id:p.bookId,score:p.score})}}catch(err){console.warn("Local passage search:",err)}
   renderSearchRows(rows,out);
  }
