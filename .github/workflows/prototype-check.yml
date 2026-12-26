@@ -16,7 +16,8 @@ jobs:
           node --check offline-hub.js
           node --check knowledge-engine.js
           node --check knowledge-index.js
-          node --check knowledge-question.js\n          node --check content-ingest.js
+          node --check knowledge-question.js
+          node --check content-ingest.js
           node --check age-library.js
           node --check zim-engine-adapter.js
           node --check zim-worker-loader.js
