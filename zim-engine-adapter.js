@@ -1,6 +1,6 @@
 /* North Star ZIM engine bridge.
- * Expects the matching OpenZIM javascript-libzim Emscripten worker bundle at
- * ./vendor/libzim/libzim-wasm.dev.js. That upstream bundle is not vendored yet.
+ * Boots the official OpenZIM libzim WebAssembly prototype through the local
+ * worker loader; the loader fetches the matching upstream JS/WASM engine.
  * Archive bytes remain file-backed in OPFS; the worker mounts the File with WORKERFS.
  */
 class NorthStarZimEngine {
