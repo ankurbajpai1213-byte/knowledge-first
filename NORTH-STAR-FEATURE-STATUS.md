@@ -23,7 +23,7 @@ This is an engineering status, not a device acceptance sign-off. “Built” mea
 | Catalogue search | Search across starter reference entries, local books and available archive metadata | Real content testing |
 | Network state | Online/offline indicator | Browser/device verification; indicator is not an offline guarantee |
 | Offline readiness | Checks shell cache, PDF.js/worker, JSZip, ZIM engine JS/WASM and local archive presence | Airplane-mode acceptance must verify each actual function |
-| Offline ZIM engine startup | Prepare ZIM reader for offline use downloads official OpenZIM libzim v0.95 JS/WASM release bundle and caches same-origin assets; worker loader uses local paths | Run setup in browser, verify downloaded pair loads and worker initializes, then cold offline test |
+| Offline ZIM engine startup | Prepare ZIM reader for offline use downloads official OpenZIM libzim v0.95 JS/WASM release bundle, verifies pinned byte size and SHA-256, and caches same-origin assets; worker loader uses local paths | Run setup in browser, verify downloaded pair loads and worker initializes, then cold offline test |
 | ZIM archive storage | Archive import and OPFS storage; IndexedDB metadata; remove flow | Validate large-file persistence and browser support |
 | ZIM search/article reader | Worker adapter, archive article count/search, sanitized article display; worker load/runtime errors surface to UI | Real ZIM archive tests; verify engine startup, search results and article payloads; upstream API is pre-1.0 and unstable |
 | ZIM internal navigation | Relative link resolution, path normalization and fragment scroll; scripts, active attributes and resource URLs stripped | Test paths, redirects, fragments and representative archive content |
