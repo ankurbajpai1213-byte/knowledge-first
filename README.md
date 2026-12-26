@@ -1,82 +1,58 @@
-# Knowledge First
+# North Star
 
 **The good parts of the internet, without the dangers and distractions.**
 
-Knowledge First is an early-stage child-first knowledge and learning technology project. It aims to give children access to books, knowledge and exploration while designing against harmful digital environments, addictive distractions, unnecessary data collection and commercial exploitation.
+North Star is a child-first knowledge and learning technology project centered on reading, curiosity, discovery, understanding, privacy, and intellectual independence—not engagement maximization or behavioral profiling.
 
-The project is not simply an e-reader, restricted tablet, school device or parental-control app. The long-term ambition is a trusted digital environment in which children can read, think, ask questions, discover ideas and develop intellectual independence.
+## Current prototype: Engine MVP
 
-## Current status
+- Tablet-like home screen: **My Books**, **Dictionary**, **Encyclopedia**, **Explore**
+- Local PDF import and library persistence using browser IndexedDB
+- PDF rendering, page navigation, zoom, page position retention, and text search
+- Text selection from rendered PDF text layer
+- Context menu to send selected text to Dictionary, Encyclopedia, or Explore
+- Small local dictionary and encyclopedia starter corpus
+- Offline local search across starter content
+- Online Explore mode opens external web search and distinguishes external results
 
-- [x] Product vision established
-- [x] Initial browser-based experience prototype
-- [ ] Formal technical architecture and prototype scope
-- [ ] Local development workflow and modular app structure
-- [ ] Reading and local library implementation
-- [ ] Contextual dictionary and knowledge exploration
-- [ ] AI companion with retrieval grounding and safety evaluation
-- [ ] Offline content indexing and retrieval
-- [ ] Android deployment and device-control investigation
-- [ ] Prototype evaluation and pilot plan
+## Try it
 
-The current prototype is a lightweight HTML/CSS/JavaScript demonstration. Its sample books, search answers, dictionary, and parent controls are illustrative—not production services, validated AI, secure device restrictions, or a child-safety system.
+GitHub Pages (once published): https://ankurbajpai1213-byte.github.io/knowledge-first/
 
-## Start the demo
+The prototype is static. PDF.js currently loads from a CDN, so the first PDF renderer load requires internet. Imported PDFs and starter knowledge are stored/available locally in the browser, but reliable fully-offline operation requires vendoring PDF.js assets and testing service-worker caching. This is a planned engineering step.
 
-1. Clone this repository.
-2. Open `prototype.html` in a modern browser.
-3. Explore the sample Home, Library, Reader, Explore, Search and Parent views.
+## Local PDF storage
 
-No build step is currently required. The prototype is static and can run locally. Some browser PDF preview behavior depends on browser settings.
+PDFs are stored in IndexedDB in the browser profile on the device where imported. They are not uploaded by this app. Clearing browser site data can delete this library. This is a prototype storage model, not managed backup or sync.
 
-## Software-first development
+## Known limitations
 
-We will start on a Windows laptop and avoid purchasing custom hardware before the software experience and technical requirements are clearer.
+- Dictionary and encyclopedia are small demonstration datasets, not comprehensive reference works.
+- No licensed dictionary or encyclopedia corpus is included.
+- PDF search scans pages on demand; it is not yet indexed.
+- PDF rendering currently depends on PDF.js CDN.
+- Online discovery is plain external search, not a child-safe search service.
+- No production parental controls, content moderation, child account, or device lockdown.
+- UI is functional scaffolding; design refinement comes later.
+- Not a production-secure or certified child-safe product.
 
-Initial progression:
+## Next engineering priorities
 
-1. Desktop simulator for the product experience.
-2. Modular software prototype with local content and search.
-3. AI and knowledge retrieval experiments, with clear source attribution and safeguards.
-4. Offline-first behavior and privacy design.
-5. Android tablet implementation and device-management evaluation.
-6. Technical validation, pilot planning and hardware requirements.
-
-## Potential technology and R&D areas
-
-These are areas to investigate—not claims that the project has already developed them:
-
-- Offline knowledge library, indexing and retrieval
-- Concept linking and knowledge exploration
-- Context-aware AI explanations and retrieval grounding
-- Child-first content discovery and safety evaluation
-- Privacy-preserving adaptation and local processing
-- Secure, controlled Android educational environment
-- Low-cost device optimization and trusted third-party ecosystem
-
-We should use established open-source components, providers and partners when appropriate, and focus proprietary R&D on capabilities that can deliver measurable value and defensible technical differentiation.
+1. Vendor PDF.js locally and add service worker for reliable offline app-shell operation.
+2. Build searchable indexed local knowledge with source metadata.
+3. Evaluate legally reusable dictionary and encyclopedia content.
+4. Add reader text layer, selection positioning, annotations, bookmarks, and progress.
+5. Add import/export backup for local library and content database.
+6. Separate modules and prepare Android packaging/device integration.
+7. Establish content provenance, licensing, and child-safety evaluation before deployment.
 
 ## Product principles
 
-- Curiosity over performance metrics
+- Curiosity over performance scoring
+- Privacy by design and data minimization
+- Offline-first core functionality
 - Safety without intellectual confinement
-- Privacy by design
-- Technology in service of the child
-- Access over exclusivity
-- Offline-first core learning
-- No mechanisms designed to maximize screen time or create dependency
+- Core educational use remains useful without subscription
+- No engagement loops, streaks, or attention-maximizing feeds
 
-## Repository
-
-`index.html` — Project overview and roadmap  
-`prototype.html` — Existing browser-based product experience demo  
-`README.md` — Project status, direction and getting started
-
-## Important
-
-This repository is an early prototype and research project. It is not currently a secure tablet operating system, a production AI learning product, or a certified child-safe platform. Any future child-facing deployment requires dedicated security, privacy, content-safety and usability work.
-
----
-
-**Knowledge First**  
-*A child should be able to open a book, ask a question and discover something new.*
+Experimental prototype, not a secure child-facing production product.
