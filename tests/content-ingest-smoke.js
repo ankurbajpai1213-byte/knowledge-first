@@ -1,10 +1,10 @@
 const fs=require("fs"),vm=require("vm"),assert=require("assert");
-const removedSelectors=[];const context={window:{},DOMParser:class{parseFromString(s,type){return {body:{innerText:s.replace(/<script[\\s\\S]*?<\\/script>/gi," ").replace(/<[^>]+>/g," "),textContent:s},documentElement:{textContent:s},title:"Test page",querySelector(){return null},querySelectorAll(selector){removedSelectors.push(selector);return []}}}},console};
+const removedSelectors=[];const context={window:{},DOMParser:class{parseFromString(s,type){return {body:{innerText:s.replace(/<script[\\s\\S]*?<\\/script>/gi," ").replace(/<[^>]+>/g," "),textContent:s},documentElement:{textContent:s},title:"Test page",querySelector(selector){return selector==="parsererror"&&s.includes("MALFORMED_XML")?{}:null},querySelectorAll(selector){removedSelectors.push(selector);return []}}}},console};
 vm.runInNewContext(fs.readFileSync("content-ingest.js","utf8"),context);
 (async()=>{
  const api=context.window.NorthStarIngest;
  assert(["epub","docx","odt","fb2"].every(x=>api.formats.includes(x)),"EPUB/DOCX/ODT/FB2 adapters advertised");
- assert.equal(api.resolveZipPath("OPS","../Text/chapter.xhtml"),"Text/chapter.xhtml","EPUB relative path resolves across parent folders");
+ assert.equal(api.resolveZipPath("OPS","../Text/chapter.xhtml"),"Text/chapter.xhtml","EPUB relative path resolves across parent folders");\n let malformed=false;try{await api.extract({name:"bad.fb2",text:async()=>"<FictionBook>MALFORMED_XML</FictionBook>"})}catch(e){malformed=e.message.includes("Malformed FictionBook XML")}assert(malformed,"malformed FB2 must fail explicitly");
  assert.equal(api.resolveZipPath("OPS","chapter.xhtml#section-1"),"OPS/chapter.xhtml","EPUB fragment is removed from ZIP entry path");
  assert.equal(api.resolveZipPath("OPS/Text","../Images/diagram%20one.svg"),"OPS/Images/diagram one.svg","EPUB parent traversal and encoded spaces resolve correctly");
  assert.equal(api.resolveZipPath("OPS/Text","../../chapter.xhtml"),"chapter.xhtml","EPUB path traversal normalizes from package root");
