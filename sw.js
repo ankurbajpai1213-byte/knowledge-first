@@ -4,7 +4,8 @@ const PDF_ASSETS=[
  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
 ];
-const ZIP_ASSETS=["https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"];\nself.addEventListener("install",event=>{
+const ZIP_ASSETS=["https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"]; 
+self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
   await cache.addAll(APP_FILES);
