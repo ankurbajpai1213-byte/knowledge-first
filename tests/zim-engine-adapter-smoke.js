@@ -6,7 +6,7 @@ class FakeWorker{
  postMessage(payload,ports){
   const p=ports[0];let result;
   switch(payload.action){
-   case "init": result="runtime initialized";break;
+   case "init": result=FakeWorker.initResult;break;
    case "getArticleCount":result=FakeWorker.articleCount;break;
    case "search":result={results:[{title:"Sample article",path:"A/Sample",snippet:null}]};break;
    case "suggest":result={suggestions:[{title:"Sample",path:"A/Sample"}]};break;
@@ -19,7 +19,7 @@ class FakeWorker{
  terminate(){this.terminated=true}
 }
 (async()=>{
- const archiveFile={name:"north-star-test.zim",size:128};FakeWorker.articleCount=1234;
+ const archiveFile={name:"north-star-test.zim",size:128};FakeWorker.articleCount=1234;FakeWorker.initResult="runtime initialized";
  const context={window:{},navigator:{storage:{getDirectory:async()=>({getFileHandle:async()=>({getFile:async()=>archiveFile})})}},Worker:FakeWorker,MessageChannel,URL, setTimeout,clearTimeout,console};
  vm.runInNewContext(fs.readFileSync("zim-engine-adapter.js","utf8"),context);
  const engine=new context.window.NorthStarZimEngine();
@@ -36,5 +36,9 @@ class FakeWorker{
  await assert.rejects(()=>engine.open("archive-id"),/invalid article count/,"negative article counts fail initialization");
  assert.equal(engine.ready,false,"failed initialization closes the worker");
  FakeWorker.articleCount=1234;
+ FakeWorker.initResult="unexpected init response";
+ await assert.rejects(()=>engine.open("archive-id"),/Unexpected worker initialization response/,"unexpected init responses fail clearly");
+ assert.equal(engine.ready,false,"unexpected initialization closes the worker");
+ FakeWorker.initResult="runtime initialized";
  console.log("ZIM adapter protocol smoke tests passed (mock worker only; not browser/WASM/archive acceptance).");
 })().catch(e=>{console.error(e);process.exit(1)});
