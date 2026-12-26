@@ -1,7 +1,7 @@
 /* North Star ZIM worker bootstrap.
- * Uses the OpenZIM javascript-libzim v0.95 browser prototype build.
- * The matching WASM file is resolved from the same official prototype folder.
- * Initial use requires network access; archive bytes are passed as a File and mounted in WORKERFS.
+ * Uses locally cached OpenZIM javascript-libzim v0.95 JS/WASM files prepared by the
+ * Offline Collections screen. Once prepared online, the reader engine can start offline.
+ * Archive bytes remain file-backed in OPFS and are mounted with WORKERFS.
  */
-self.Module={locateFile:function(path){return "https://openzim.github.io/javascript-libzim/tests/prototype/"+path;}};
-importScripts("https://openzim.github.io/javascript-libzim/tests/prototype/libzim-wasm.js");
+self.Module={locateFile:function(path){return new URL("./vendor/libzim/"+path,self.location.href).href;}};
+importScripts(new URL("./vendor/libzim/libzim-wasm.js",self.location.href).href);
