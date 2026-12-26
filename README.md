@@ -99,3 +99,10 @@ Catalogue version 2 keeps a provisional broad age shelf separate from the dimens
 - `assessmentSource` and `assessmentStatus`: provenance and whether a title has actually received an individual assessment.
 
 The 29-book prototype catalogue's broad shelf bands are explicitly marked provisional and not individually assessed. Do not treat these as substitutes for the user's detailed 134-title assessment or infer missing maturity/difficulty ratings from age band alone.
+
+
+## Local question explorer — retrieval-first prototype
+
+Connected Knowledge now has a question exploration panel. It searches locally indexed PDF passages plus the built-in North Star starter encyclopedia and dictionary. It displays source excerpts, title and page spans, and lets the user open the source PDF. It explicitly reports when no local evidence is found.
+
+This is **retrieval, not answer generation**: it uses keyword overlap and phrase evidence. It does not yet synthesize an answer, resolve conflicting claims, infer causality, understand context beyond retrieved passages, or provide a semantic embedding search. The interface states this limitation rather than presenting retrieved snippets as a definitive answer. The module runs against local IndexedDB and does not upload book text.
