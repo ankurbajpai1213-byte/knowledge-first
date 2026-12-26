@@ -1,5 +1,5 @@
 const fs=require("fs"),vm=require("vm"),assert=require("assert");
-const context={window:{},DOMParser:class{parseFromString(s){return {body:{innerText:s.replace(/<[^>]+>/g," "),textContent:s},title:"Test page",querySelectorAll(){return []}}}},console};
+const context={window:{},DOMParser:class{parseFromString(s){return {body:{innerText:s.replace(/<[^>]+>/g," "),textContent:s},documentElement:{textContent:s},title:"Test page",querySelector(){return null},querySelectorAll(){return []}}}},console};
 vm.runInNewContext(fs.readFileSync("content-ingest.js","utf8"),context);
 (async()=>{
  const api=context.window.NorthStarIngest;
@@ -13,6 +13,8 @@ vm.runInNewContext(fs.readFileSync("content-ingest.js","utf8"),context);
  assert.equal(txt.format,"txt");assert(txt.pages[0].text.includes("Stars form in clouds."));
  const md=await api.extract({name:"book.md",text:async()=>"A chapter about curiosity"});
  assert.equal(md.format,"md");assert(md.pages[0].text.includes("curiosity"));
+ const fb2=await api.extract({name:"story.fb2",text:async()=>"<FictionBook><body><p>First line</p>\\n<p>Second line</p></body></FictionBook>"});
+ assert.equal(fb2.format,"fb2");assert(fb2.pages[0].text.includes("Second line"),"FB2 text extraction should preserve content while normalizing whitespace");
  const html=await api.extract({name:"page.html",text:async()=>" <h1>Local article</h1><script>unsafe()</script><p>Visible text</p> "});
  assert.equal(html.format,"html");assert(html.pages[0].text.includes("Visible text"));
  let unsupported=false;try{await api.extract({name:"archive.zip",text:async()=>""})}catch(e){unsupported=e.message.includes("Unsupported format")}
