@@ -1,7 +1,7 @@
 {
   "project": "North Star",
-  "catalogueVersion": 1,
-  "description": "User-provided age-banded sample library. Age bands are discovery suggestions, not access restrictions.",
+  "catalogueVersion": 2,
+  "description": "Provisional discovery catalogue. Broad shelf bands are not maturity ratings; detailed user assessments must be imported as separate difficulty and content-suitability fields.",
   "sourceArchive": "books.zip",
   "collections": [
     {
@@ -11,24 +11,76 @@
         {
           "title": "Human Body Encyclopedia",
           "file": "Human Body Encyclopedia.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 6,
+            "bestAgeRange": [
+              6,
+              9
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Harry Potter and the Philosopher’s Stone",
           "file": "01 Harry Potter and The Philosopher_s Stone.pdf",
           "format": "pdf",
-          "note": "Suggested from about age 8"
+          "note": "Suggested from about age 8",
+          "ageAssessment": {
+            "ageFrom": 6,
+            "bestAgeRange": [
+              6,
+              9
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "Suggested from about age 8",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Harry Potter and the Chamber of Secrets",
           "file": "02 Harry Potter and The Chamber Of Secrets.pdf",
           "format": "pdf",
-          "note": "Suggested from about age 8"
+          "note": "Suggested from about age 8",
+          "ageAssessment": {
+            "ageFrom": 6,
+            "bestAgeRange": [
+              6,
+              9
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "Suggested from about age 8",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "The Adventures of Tom Bombadil",
           "file": "THE ADVENTURES OF TOM BOMBADIL.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 6,
+            "bestAgeRange": [
+              6,
+              9
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         }
       ]
     },
@@ -39,22 +91,74 @@
         {
           "title": "Harry Potter and the Prisoner of Azkaban",
           "file": "03 Harry Potter and The Prisoner Of Azkaban.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 10,
+            "bestAgeRange": [
+              10,
+              12
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Harry Potter and the Goblet of Fire",
           "file": "04 Harry Potter and The Goblet Of Fire.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 10,
+            "bestAgeRange": [
+              10,
+              12
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "The Hobbit",
           "file": "The_Hobbit.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 10,
+            "bestAgeRange": [
+              10,
+              12
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Ask a Science Teacher: 250 Answers to Questions",
           "file": "Ask a Science Teacher 250 Answers to Questions .pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 10,
+            "bestAgeRange": [
+              10,
+              12
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         }
       ]
     },
@@ -65,88 +169,309 @@
         {
           "title": "Harry Potter and the Order of the Phoenix",
           "file": "05 Harry Potter and The Order Of The Phoenix.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Harry Potter and the Half-Blood Prince",
           "file": "06 Harry Potter and The Half Blood Prince.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Harry Potter and the Deathly Hallows",
           "file": "07 Harry Potter and the Deathly Hallows.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "The Fellowship of the Ring",
           "file": "Lord of the Rings - Fellowship of the Ring.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "The Two Towers",
           "file": "Lord of the Rings - The Two Towers.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "The Return of the King",
           "file": "Lord of the Rings - Return of the King.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Parker Pyne, Detective",
           "file": "Christie, Agatha - Parker Pine, Detective.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Murder at the Vicarage",
           "file": "Murder at the Vicarage.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "The Mysterious Affair at Styles",
           "file": "THE MYSTERIOUS AFFAIR AT STYLES.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "The Secret Adversary",
           "file": "The Secret Adversary.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Three Blind Mice",
           "file": "THREE BLIND MICE.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "At Bertram’s Hotel",
           "file": "Agatha Christie - At Betram_s Hotel.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "The Mysterious Mr Quin",
           "file": "Agatha Christie - Mysterious Mr Quin.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Bhagwat Gita",
           "file": "Bhagwat Gita.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Chicken Soup for the Soul",
           "file": "Chicken_Soup_For_The_Soul.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Mathematical Brain Benders",
           "file": "Mathematical Brain Benders 2nd Miscellany of Puzzles.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Fifteen Thousand Useful Phrases",
           "file": "Fifteen Thousand Useful Phrases - Grenville Kleiser.doc",
           "format": "doc",
-          "note": "Legacy Word .doc; PDF reader import does not support this format yet"
+          "note": "Legacy Word .doc; PDF reader import does not support this format yet",
+          "ageAssessment": {
+            "ageFrom": 13,
+            "bestAgeRange": [
+              13,
+              15
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "Legacy Word .doc; PDF reader import does not support this format yet",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         }
       ]
     },
@@ -157,22 +482,74 @@
         {
           "title": "And Then There Were None",
           "file": "Agatha Christie - And Then There Were None - 542-2342851.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 16,
+            "bestAgeRange": [
+              16,
+              18
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "Third Girl",
           "file": "Agatha Christie - Third Girl.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 16,
+            "bestAgeRange": [
+              16,
+              18
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "The Silmarillion",
           "file": "The_Silmarillion.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 16,
+            "bestAgeRange": [
+              16,
+              18
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         },
         {
           "title": "The History of Middle-earth",
           "file": "History_Of_Middle-Earth.pdf",
-          "format": "pdf"
+          "format": "pdf",
+          "ageAssessment": {
+            "ageFrom": 16,
+            "bestAgeRange": [
+              16,
+              18
+            ],
+            "readingDifficulty": null,
+            "contentMaturity": null,
+            "contentNotes": "",
+            "adultGuidance": null,
+            "assessmentSource": "provisional broad shelf only",
+            "assessmentStatus": "not individually assessed"
+          }
         }
       ]
     }
