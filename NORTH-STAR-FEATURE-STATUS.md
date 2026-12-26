@@ -22,8 +22,8 @@ This is an engineering status, not a device acceptance sign-off. “Built” mea
 | Offline resource inventory | Offline Collections screen, built-in/local resource status, ZIM shelf | Test with real imported resources |
 | Catalogue search | Search across starter reference entries, local books and available archive metadata | Real content testing |
 | Network state | Online/offline indicator | Browser/device verification; indicator is not an offline guarantee |
-| Offline readiness | Checks shell cache, PDF.js/worker, JSZip, ZIM engine JS/WASM and local archive presence | Airplane-mode acceptance must verify each actual function |
-| Offline ZIM engine startup | Prepare ZIM reader for offline use downloads official OpenZIM libzim v0.95 JS/WASM release bundle, verifies pinned byte size and SHA-256, and caches same-origin assets; worker loader uses local paths | Run setup in browser, verify downloaded pair loads and worker initializes, then cold offline test |
+| Offline readiness | Checks shell cache, PDF.js/worker, JSZip, ZIM engine JS/WASM and local archive presence; explicit Test engine with local archive button verifies cached pair, actual worker/WASM startup and archive article count | Airplane-mode acceptance must verify each actual function |
+| Offline ZIM engine startup | Prepare ZIM reader for offline use downloads official OpenZIM libzim v0.95 JS/WASM release bundle, verifies pinned byte size and SHA-256, and caches same-origin assets; worker loader uses local paths | Run setup in browser; use Test engine with local archive to verify downloaded pair loads, worker initializes and archive article count returns; then cold offline test |
 | ZIM archive storage | Archive import and OPFS storage; IndexedDB metadata; remove flow | Validate large-file persistence and browser support |
 | ZIM search/article reader | Worker adapter, archive article count/search, sanitized article display; worker load/runtime and message-deserialization errors surface to UI; mock-worker protocol smoke test now runs in CI | Real browser/WASM + genuine archive tests still required; mock protocol test does not execute libzim or WORKERFS; verify engine startup, search results and article payloads; upstream API is pre-1.0 and unstable |
 | ZIM internal navigation | Relative link resolution, path normalization, fragment scroll, previous-article history; scripts, active attributes and resource URLs stripped | Test paths, redirects, fragments and representative archive content |
@@ -60,7 +60,7 @@ This is an engineering status, not a device acceptance sign-off. “Built” mea
 - [ ] Verify PDF.js and its worker open a real text PDF offline.
 - [ ] Import/reopen a PDF, navigate, zoom, search, resume and bookmark.
 - [ ] Verify recent-reading history persists after restart.
-- [ ] Prepare ZIM engine while online; verify both engine assets appear in readiness.
+- [ ] Prepare ZIM engine while online; verify both engine assets appear in readiness.\n- [ ] Click Test engine with local archive and verify actual WASM startup + article count against a genuine archive.
 - [ ] Import a genuine ZIM archive; reopen after browser restart.
 - [ ] Disconnect network and cold-open archive; search, render articles and follow internal links.
 - [ ] Test redirects, relative links and fragments; record missing image/assets behavior.
