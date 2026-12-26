@@ -14,6 +14,8 @@
  $("globalSearchClear")?.addEventListener("click",()=>{$("globalSearch").value="";$("globalSearchResults").innerHTML=""});
  document.querySelectorAll('[data-view="collectionsView"]').forEach(b=>b.addEventListener("click",()=>renderCollections()));
  openResourceDB().then(renderCollections).catch(console.error);
+ const status=$("storageStatus");const updateNet=()=>{if(status)status.textContent=navigator.onLine?"Local library · online":"Offline · local resources";};window.addEventListener("online",updateNet);window.addEventListener("offline",updateNet);updateNet();
+ openResourceDB().then(renderCollections).catch(console.error);
  if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")) navigator.serviceWorker.register("./sw.js").then(()=>console.info("North Star offline app shell ready")).catch(err=>console.warn("Service worker registration failed",err));
  // expose existing in-memory starter datasets to this separate module
  const appScript=document.querySelector('script[src="app.js"]');
