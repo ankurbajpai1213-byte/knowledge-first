@@ -21,6 +21,7 @@ jobs:
           node --check offline-hub.js
           node --check age-library.js
           node --check zim-engine-adapter.js
+          node --check zim-worker-loader.js
           node --check sw.js
       - name: Validate web manifest JSON
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest', 'utf8')); const c=JSON.parse(require('fs').readFileSync('north-star-library-catalogue.json','utf8')); if(!c.collections || c.collections.reduce((n,g)=>n+g.books.length,0)!==29) throw new Error('Catalogue should contain 29 entries');"
@@ -32,3 +33,5 @@ jobs:
           grep -q 'id="folderInput"' index.html
           grep -q 'age-library.js' index.html
           grep -q 'north-star-library-catalogue.json' sw.js
+          grep -q 'id="zimReader"' index.html
+          grep -q 'zim-worker-loader.js' sw.js
