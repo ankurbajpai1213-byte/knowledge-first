@@ -11,7 +11,7 @@ self.addEventListener("install",event=>{
   await cache.addAll(APP_FILES);
   // Cache the PDF engine when installing online, so already-installed app users
   // can open their local PDFs after disconnecting. Failure must not block shell install.
-  await Promise.allSettled([...PDF_ASSETS.map(([remote,local])=>({remote,local})),...ZIP_ASSETS.map(remote=>({remote,local:remote}))].map(async asset=>{const response=await fetch(asset.remote,{mode:"cors"});if(response.ok)await cache.put(new Request(new URL(asset.local,self.location.href)),response)}));
+  await Promise.allSettled([...PDF_ASSETS.map(([remote,local])=>({remote,local})),...ZIP_ASSETS.map(([remote,local])=>({remote,local}))].map(async asset=>{const response=await fetch(asset.remote,{mode:"cors"});if(response.ok)await cache.put(new Request(new URL(asset.local,self.location.href)),response)}));
   await self.skipWaiting();
  })());
 });
@@ -39,7 +39,7 @@ self.addEventListener("fetch",event=>{
     return caches.match(req);
    }
   })());
- }else if(ZIP_ASSETS.includes(url.href)){
+ }else if(ZIP_ASSETS.some(([remote])=>remote===url.href)){
   event.respondWith(caches.match(req).then(cached=>cached||fetch(req)));
  }
 });
