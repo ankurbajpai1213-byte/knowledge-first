@@ -37,7 +37,8 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 ## ZIM engine offline setup and archive validation
 
 - [ ] While online, click Prepare ZIM reader for offline use and wait for the success confirmation.
-- [ ] Confirm readiness reports the ZIM JS and WASM bundle cached in the current v16 shell cache.\n- [ ] Click Test engine with local archive; confirm actual worker/WASM initialization and article count against the imported genuine archive.
+- [ ] Confirm readiness reports the ZIM JS and WASM bundle cached in the current v17 shell cache.
+- [ ] Click Test engine with local archive; confirm actual worker/WASM initialization and article count against the imported genuine archive.
 - [ ] Confirm `zim-worker-loader.js` loads the cached `vendor/libzim/libzim-wasm.js` and resolves the WASM in the same directory.
 - [ ] Reload North Star, disconnect network, then create the ZIM engine worker and open a local archive.
 - [ ] Confirm article count, search and getEntryByPath against a genuine archive; record the exact archive and browser.
