@@ -62,3 +62,6 @@ jobs:
           grep -q 'jszip.min.js' index.html
           grep -q 'north-star-library-catalogue.json' sw.js
           grep -q 'id="zimReader"' index.html
+          grep -q 'id="testZimEngine"' index.html
+          grep -q 'function testZimEngine' offline-hub.js
+          grep -q 'zimEngine.open(zimCurrent)' offline-hub.js
