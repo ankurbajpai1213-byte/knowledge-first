@@ -14,6 +14,7 @@
  $("globalSearchClear")?.addEventListener("click",()=>{$("globalSearch").value="";$("globalSearchResults").innerHTML=""});
  document.querySelectorAll('[data-view="collectionsView"]').forEach(b=>b.addEventListener("click",()=>renderCollections()));
  openResourceDB().then(renderCollections).catch(console.error);
+ if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")) navigator.serviceWorker.register("./sw.js").then(()=>console.info("North Star offline app shell ready")).catch(err=>console.warn("Service worker registration failed",err));
  // expose existing in-memory starter datasets to this separate module
  const appScript=document.querySelector('script[src="app.js"]');
  if(appScript){const observer=new MutationObserver(()=>{});observer.disconnect()}
