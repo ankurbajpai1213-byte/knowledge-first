@@ -1,5 +1,26 @@
-const CACHE_NAME="north-star-shell-v1";
+const CACHE_NAME="north-star-shell-v2";
 const APP_FILES=["./","./index.html","./styles.css","./offline-hub.css","./app.js","./offline-hub.js","./manifest.webmanifest"];
-self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_FILES)).then(()=>self.skipWaiting()))});
+const PDF_ASSETS=[
+ "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+ "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
+];
+self.addEventListener("install",event=>{
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE_NAME);
+  await cache.addAll(APP_FILES);
+  // Cache the PDF engine when installing online, so already-installed app users
+  // can open their local PDFs after disconnecting. Failure must not block shell install.
+  await Promise.allSettled(PDF_ASSETS.map(async url=>{const response=await fetch(url,{mode:"cors"});if(response.ok)await cache.put(url,response)}));
+  await self.skipWaiting();
+ })());
+});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",event=>{const req=event.request;if(req.method!=="GET"||new URL(req.url).origin!==self.location.origin)return;event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(res=>{if(res.ok&&req.destination!=="document"){const copy=res.clone();caches.open(CACHE_NAME).then(cache=>cache.put(req,copy))}return res}).catch(()=>caches.match("./index.html"))))});
+self.addEventListener("fetch",event=>{
+ const req=event.request;if(req.method!=="GET")return;
+ const url=new URL(req.url);
+ if(url.origin===self.location.origin){
+  event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(res=>{if(res.ok&&req.destination!=="document"){const copy=res.clone();caches.open(CACHE_NAME).then(cache=>cache.put(req,copy))}return res}).catch(()=>caches.match("./index.html"))));
+ }else if(PDF_ASSETS.includes(url.href)){
+  event.respondWith(caches.match(req).then(cached=>cached||fetch(req)));
+ }
+});
