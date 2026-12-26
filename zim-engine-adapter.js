@@ -4,7 +4,7 @@
  * Archive bytes remain file-backed in OPFS; the worker mounts the File with WORKERFS.
  */
 class NorthStarZimEngine {
- constructor({workerUrl="./vendor/libzim/libzim-wasm.dev.js"}={}){
+ constructor({workerUrl="./zim-worker-loader.js"}={}){
   this.workerUrl=workerUrl;this.worker=null;this.ready=false;this.archiveId=null;
  }
  async open(archiveId){
