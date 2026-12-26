@@ -31,5 +31,5 @@ async function extract(file){
  }
  throw Error("Unsupported format ."+ext+". Supported: PDF, EPUB, DOCX, ODT, FB2, HTML, TXT, Markdown, CSV and RTF.");
 }
-window.NorthStarIngest={extract,formats:["pdf","epub","docx","odt","fb2","html","htm","xhtml","txt","md","markdown","csv","rtf"],version:"0.1"};
+window.NorthStarIngest={extract,resolveZipPath:zipPath,formats:["pdf","epub","docx","odt","fb2","html","htm","xhtml","txt","md","markdown","csv","rtf"],version:"0.1"};
 })();
