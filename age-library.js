@@ -4,7 +4,7 @@
  const $=id=>document.getElementById(id);
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const norm=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").trim();
- let catalogue=null,books=[];
+ let catalogue=null,books=[],ageBrowse="all";
  async function loadCatalogue(){
   try{const r=await fetch(CATALOGUE_URL);if(!r.ok)throw new Error("Catalogue request failed: "+r.status);catalogue=await r.json();renderAgeShelf()}
   catch(e){console.error("North Star catalogue:",e);const host=$("ageShelf");if(host)host.innerHTML='<p class="hint">The sample catalogue could not be loaded. Check that north-star-library-catalogue.json is available beside the app.</p>'}
@@ -24,7 +24,7 @@
      return '<article class="age-book '+(book?"is-imported":"is-missing")+'"><div class="age-book-mark">'+(book?"▤":"＋")+'</div><div class="age-book-info"><strong>'+esc(entry.title)+'</strong><small>'+esc(format)+(entry.note?' · '+esc(entry.note):"")+'</small><span class="file-state">'+(book?'Available on this device':'Not imported yet')+'</span></div>'+(book?'<button type="button" class="age-open" data-open-book="'+esc(book.id)+'">Read</button>':'')+'</article>';
     }).join("")+'</div></section>';
    }).join("");
-  host.querySelectorAll("[data-open-book]").forEach(b=>b.addEventListener("click",()=>{if(typeof openBook==="function")openBook(b.dataset.openBook);else alert("PDF reader is not available yet.")}));
+  const filter=host.querySelector("#ageBrowseFilter");if(filter){filter.value=ageBrowse;filter.addEventListener("change",()=>{ageBrowse=filter.value;renderAgeShelf()})}\n  host.querySelectorAll("[data-open-book]").forEach(b=>b.addEventListener("click",()=>{if(typeof openBook==="function")openBook(b.dataset.openBook);else alert("PDF reader is not available yet.")}));
  }
  async function refreshBooks(){
   try{const req=indexedDB.open("north-star-library",1);req.onsuccess=()=>{const db=req.result;try{const q=db.transaction("books").objectStore("books").getAll();q.onsuccess=()=>{books=q.result||[];renderAgeShelf()};q.onerror=()=>console.warn("Catalogue book scan failed",q.error)}catch(e){console.warn("Catalogue book store not ready",e)}};req.onerror=()=>console.warn("Catalogue book DB failed",req.error)}
