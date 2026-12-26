@@ -7,6 +7,9 @@
 - Local ZIM archive import and IndexedDB shelf metadata/file persistence.
 - Clear status text so imported ZIM files are not falsely presented as readable yet.
 
+## Status indicator
+The home header now shows whether the browser currently reports online or offline. This is a network-state indicator, not proof that every feature works offline.
+
 ## Current limitation (explicit)
 The ZIM file is stored locally, but this branch does **not yet** parse the ZIM archive, search its articles, or render internal article links. That requires integrating a ZIM reader engine (likely Kiwix JS/libzim) into North Star's own reader surface. This is the next engineering task, not a completed acceptance criterion.
 
