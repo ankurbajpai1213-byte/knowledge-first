@@ -34,6 +34,16 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 5. No Android APK or native storage integration exists yet.
 6. The libzim adapter has not been exercised against a real archive yet; the upstream WASM worker files must be added under vendor/libzim and then tested in a browser.
 
+## ZIM engine offline setup and archive validation
+
+- [ ] While online, click Prepare ZIM reader for offline use and wait for the success confirmation.
+- [ ] Confirm readiness reports the ZIM JS and WASM bundle cached in the current v14 shell cache.
+- [ ] Confirm `zim-worker-loader.js` loads the cached `vendor/libzim/libzim-wasm.js` and resolves the WASM in the same directory.
+- [ ] Reload North Star, disconnect network, then create the ZIM engine worker and open a local archive.
+- [ ] Confirm article count, search and getEntryByPath against a genuine archive; record the exact archive and browser.
+- [ ] Confirm relative article links and fragment targets work; note redirects, images and missing media.
+- [ ] If setup fails, capture the browser console error and confirm archive import remains available independently.
+
 ## Test environment to record
 - Browser / version:
 - OS / device:
