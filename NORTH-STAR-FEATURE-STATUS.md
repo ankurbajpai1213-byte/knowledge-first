@@ -1,7 +1,7 @@
 # North Star prototype — decided / built / remaining
 
 Branch: north-star/offline-hub-mvp
-Last reviewed: 26 December 2026
+Last reviewed: 26 December 2026 (latest code changes: ZIM initialization validation, PDF worker reset/error messaging, shell cache v15, and invalid article-count regression test; latest CI passed through commit 9501d018, regression test commit pending CI).
 
 This is an engineering status, not a device acceptance sign-off. “Built” means code is present. “CI passed” means repository checks passed. “Hands-on test pending” means no real browser/tablet acceptance result has been recorded.
 
