@@ -21,7 +21,7 @@ jobs:
           node --check zim-worker-loader.js
           node --check sw.js
       - name: Validate manifest and sample catalogue
-        run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); const c=JSON.parse(require('fs').readFileSync('north-star-library-catalogue.json','utf8')); if(!c.collections || c.collections.reduce((n,g)=>n+g.books.length,0)!==29) throw new Error('Catalogue should contain 29 entries');"
+        run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); const c=JSON.parse(require('fs').readFileSync('north-star-library-catalogue.json','utf8')); if(!c.collections || c.collections.reduce((n,g)=>n+g.books.length,0)!==29) throw new Error('Catalogue should contain 29 entries'); for(const g of c.collections) for(const b of g.books) { if(!b.ageAssessment || !('readingDifficulty' in b.ageAssessment) || !('contentMaturity' in b.ageAssessment) || !b.ageAssessment.assessmentStatus) throw new Error('Missing separate age/difficulty/maturity metadata: '+b.title); }"
       - name: Verify app shell module references
         run: |
           grep -q 'offline-hub.css' index.html
