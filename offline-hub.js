@@ -14,16 +14,17 @@
    {title:"North Star Dictionary",type:"Built-in word bank",status:"Available offline",detail:Object.keys(dict).length+" starter definitions"},
    {title:"North Star Encyclopedia",type:"Built-in starter articles",status:"Available offline",detail:ency.length+" starter articles"},
    {title:"PDF Book Library",type:"Personal books",status:"Available offline after import",detail:"PDFs stored in this browser's IndexedDB"},
-   {title:"ZIM Knowledge Archives",type:"Archive reader",status:"Engine integration in progress",detail:"Imported archives are stored locally; article browsing is not available yet"}
+   {title:"ZIM Knowledge Archives",type:"Archive reader",status:"Experimental reader available",detail:"Open local archive to search and read articles"}
   ];
-  $("collectionGrid").innerHTML=[...builtins.map(x=>card(x)),...zims.map(z=>card({title:z.name,type:"ZIM archive",status:"Stored locally · reader pending",detail:fmt(z.size)+" · imported "+new Date(z.added).toLocaleDateString(),id:z.id}))].join("");
+  $("collectionGrid").innerHTML=[...builtins.map(x=>card(x)),...zims.map(z=>card({title:z.name,type:"ZIM archive",status:"Stored locally · open/search",detail:fmt(z.size)+" · imported "+new Date(z.added).toLocaleDateString(),id:z.id}))].join("");
+  $("collectionGrid").querySelectorAll("[data-open-zim]").forEach(b=>b.addEventListener("click",()=>openZimArchive(b.dataset.openZim)));
   $("collectionGrid").querySelectorAll("[data-remove-zim]").forEach(b=>b.addEventListener("click",async()=>{
    const id=b.dataset.removeZim;if(!confirm("Remove this locally stored ZIM archive?"))return;
    try{await (await navigator.storage.getDirectory()).removeEntry(id)}catch(err){console.warn("OPFS cleanup:",err)}
    await deleteZim(id);await renderCollections();
   }));
  }
- function card(x){return '<article class="collection-card"><div class="collection-icon">'+(x.type==="ZIM archive"?"▦":"◈")+'</div><div class="collection-info"><strong>'+esc(x.title)+'</strong><small>'+esc(x.type)+' · '+esc(x.status)+'</small><p>'+esc(x.detail)+'</p>'+(x.id?'<button type="button" class="text-button" data-remove-zim="'+esc(x.id)+'">Remove archive</button>':'')+'</div></article>'}
+ function card(x){return '<article class="collection-card"><div class="collection-icon">'+(x.type==="ZIM archive"?"▦":"◈")+'</div><div class="collection-info"><strong>'+esc(x.title)+'</strong><small>'+esc(x.type)+' · '+esc(x.status)+'</small><p>'+esc(x.detail)+'</p>'+(x.id?'<button type="button" class="text-button" data-open-zim="'+esc(x.id)+'">Open archive</button><button type="button" class="text-button" data-remove-zim="'+esc(x.id)+'">Remove archive</button>':'')+'</div></article>'}
  async function importZim(file){
   if(!file.name.toLowerCase().endsWith(".zim"))throw new Error("Choose a .zim archive file.");
   if(!navigator.storage?.getDirectory)throw new Error("OPFS is not supported here. Use a current Chromium browser on HTTPS or localhost.");
@@ -33,15 +34,20 @@
   try{await putZim({id,name:file.name,size:file.size,added:Date.now(),storage:"OPFS"})}
   catch(err){try{await root.removeEntry(id)}catch{}throw err}
   await renderCollections();
-  alert("Archive stored locally. The ZIM reader engine is still being integrated, so articles cannot yet be opened from North Star.");
+  alert("Archive stored locally. Use Open archive below to search and read. First use loads the open-source engine online.");
  }
- function getBooks(){return new Promise((resolve,reject)=>{const req=indexedDB.open("north-star-library",1);req.onsuccess=()=>{const db=req.result;try{const q=db.transaction("books").objectStore("books").getAll();q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)}catch(e){reject(e)}};req.onerror=()=>reject(req.error)})}
+ let zimEngine=null,zimCurrent=null;
+ async function openZimArchive(id){try{if(zimEngine)zimEngine.close();zimEngine=new window.NorthStarZimEngine();zimCurrent=id;$("zimReader").classList.remove("hidden");$("zimReaderTitle").textContent=(await allZims()).find(z=>z.id===id)?.name||"ZIM archive";$("zimReaderStatus").textContent="Loading engine and archive…";const count=await zimEngine.open(id);$("zimReaderStatus").textContent=Number(count).toLocaleString()+" articles. Search above to find a page.";renderCollections();}catch(err){console.error("ZIM open failed",err);$("zimReaderStatus").textContent="Could not open archive: "+err.message+". First use needs internet for the engine; archive must be a valid ZIM."}}
+ async function searchZim(){if(!zimEngine)return;const q=$("zimSearchInput").value.trim();if(!q)return;$("zimSearchResults").innerHTML="<p>Searching…</p>";try{const rows=await zimEngine.search(q,35);$("zimSearchResults").innerHTML=rows.map((r,i)=>'<button class="hub-result result-card" data-zim-result="'+i+'"><h3>'+esc(r.title)+'</h3><p>'+esc(r.snippet||r.path)+'</p><small>Open article</small></button>').join("")||"<p>No results found.</p>";$("zimSearchResults").querySelectorAll("[data-zim-result]").forEach(b=>b.addEventListener("click",()=>openZimArticle(rows[Number(b.dataset.zimResult)].path)));}catch(err){$("zimSearchResults").textContent="Search failed: "+err.message}}
+ async function openZimArticle(path){if(!zimEngine)return;try{const entry=await zimEngine.getEntryByPath(path,true);if(!entry?.content?.length){$("zimArticle").innerHTML="<p>Article not found.</p>";return}const doc=new DOMParser().parseFromString(new TextDecoder("utf-8").decode(entry.content),"text/html");doc.querySelectorAll("script,iframe,object,embed,form,style,link,meta,base").forEach(n=>n.remove());doc.querySelectorAll("*").forEach(el=>Array.from(el.attributes).forEach(attr=>{const n=attr.name.toLowerCase(),v=attr.value.trim();if(n.startsWith("on")||(n==="src"&&/^https?:/i.test(v))||(n==="href"&&/^https?:|^javascript:/i.test(v)))el.removeAttribute(attr.name);else if(n==="href"&&v&&!v.startsWith("#")){el.dataset.zimPath=v.replace(/^\.\//,"");el.removeAttribute("href")}else if(n==="src"&&v)el.removeAttribute("src")}));$("zimArticle").innerHTML="";$("zimArticle").appendChild(doc.body);$("zimArticle").querySelectorAll("[data-zim-path]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openZimArticle(el.dataset.zimPath)}));$("zimArticle").scrollIntoView({behavior:"smooth",block:"start"});}catch(err){$("zimArticle").textContent="Article failed: "+err.message}}
+ $("zimSearchInput")?.addEventListener("keydown",e=>{if(e.key==="Enter")searchZim()});$("zimSearchButton")?.addEventListener("click",searchZim);
+  function getBooks(){return new Promise((resolve,reject)=>{const req=indexedDB.open("north-star-library",1);req.onsuccess=()=>{const db=req.result;try{const q=db.transaction("books").objectStore("books").getAll();q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)}catch(e){reject(e)}};req.onerror=()=>reject(req.error)})}
  function renderSearchRows(rows,out){out.innerHTML=rows.slice(0,35).map((x,i)=>'<button type="button" class="hub-result result-card" data-result="'+i+'"><div class="source">'+esc(x.type)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p><small>Open result ↗</small></button>').join("")||'<p class="hint">No matches in installed local resources.</p>';out.querySelectorAll("[data-result]").forEach(b=>b.addEventListener("click",()=>openSearchResult(rows[Number(b.dataset.result)])))}
  function openSearchResult(x){
   if(x.type==="DICTIONARY"){const input=$("dictionarySearch");input.value=x.title;showView("dictionaryView");renderDictionary(x.title)}
   else if(x.type==="ENCYCLOPEDIA"){const input=$("encyclopediaSearch");input.value=x.title;showView("encyclopediaView");renderEncyclopedia(x.title)}
   else if(x.type==="PDF BOOK"){if(typeof openBook==="function")openBook(x.id);else showView("booksView")}
-  else if(x.type==="ZIM ARCHIVE"){showView("collectionsView");renderCollections();alert("This archive is stored on the device. Article reading and archive search are not yet available in this build.")}
+  else if(x.type==="ZIM ARCHIVE"){showView("collectionsView");renderCollections();openZimArchive(x.id)}
  }
  async function searchAll(query){
   const q=query.trim().toLowerCase(),out=$("globalSearchResults");if(!q){out.innerHTML="";return}
