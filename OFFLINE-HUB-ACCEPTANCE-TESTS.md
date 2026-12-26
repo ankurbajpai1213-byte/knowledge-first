@@ -27,7 +27,7 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 - [ ] Confirm the app clearly distinguishes installed local content from online discovery.
 
 ## Known blockers / engineering follow-up
-1. PDF.js and its worker remain CDN references, but the app-shell service worker now attempts to cache both during installation. This is not equivalent to locally vendored assets; confirm the cache install succeeds online and PDF reading works after a fully offline relaunch.
+1. PDF.js now uses same-origin `vendor-cache/pdf.min.js` and `vendor-cache/pdf.worker.min.js` paths. The v18 service worker fetches the CDN assets during install, caches them under these local request URLs, and falls back to the CDN on a cache miss. Confirm both cached local-path responses exist after an online install and PDF reading works after a fully offline relaunch. This remains browser acceptance pending and is cache-managed, not source-vendored.
 2. ZIM import writes archive bytes to OPFS and keeps metadata in IndexedDB. The experimental reader wires article count, search, article rendering, internal-link routing, fragment navigation, and archive-local image retrieval through the OpenZIM javascript-libzim v0.95 worker. The official JS/WASM bundle is fetched, size/hash verified, and cached locally by the setup flow. None of these paths has yet been accepted in a real browser against a genuine archive. Worker startup errors reject the request instead of waiting for the full timeout. OPFS persistence and large-file imports require hands-on validation.
 3. Built-in dictionary and encyclopedia are tiny starter datasets, not full external collections.
 4. Browser storage quotas, persistence prompts, file import, and offline behavior vary by browser and operating system.
@@ -37,7 +37,7 @@ This document is the prototype test checklist. Mark an item PASS only after a ha
 ## ZIM engine offline setup and archive validation
 
 - [ ] While online, click Prepare ZIM reader for offline use and wait for the success confirmation.
-- [ ] Confirm readiness reports the ZIM JS and WASM bundle cached in the current v17 shell cache.
+- [ ] Confirm readiness reports the ZIM JS and WASM bundle cached in the current v18 shell cache.
 - [ ] Click Test engine with local archive; confirm actual worker/WASM initialization and article count against the imported genuine archive.
 - [ ] Confirm `zim-worker-loader.js` loads the cached `vendor/libzim/libzim-wasm.js` and resolves the WASM in the same directory.
 - [ ] Reload North Star, disconnect network, then create the ZIM engine worker and open a local archive.
