@@ -1,0 +1,19 @@
+/* North Star Question Explorer v0.1 — retrieve local evidence, never invent answers.
+ * Uses indexed PDF passages and North Star authored starter reference content.
+ */
+(()=>{"use strict";
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g," ").trim();
+const terms=s=>window.NorthStarFullText?.tokenize(s)||norm(s).split(" ").filter(x=>x.length>3);
+function excerpt(text,q){const t=norm(q).split(" ").find(w=>w.length>3&&norm(text).includes(w));let at=t?norm(text).indexOf(t):0;at=Math.max(0,at-130);return (at?"…":"")+text.slice(at,at+520)+"…"}
+async function ask(q){const query=q.trim();if(!query)return;const host=$("questionResults");host.innerHTML="<p class='hint'>Searching your local indexed books and built-in reference resources…</p>";
+const qs=terms(query),hits=window.NorthStarFullText?await window.NorthStarFullText.searchText(query):[],ency=(window.northStarEncyclopedia||[]).map(e=>({...e,score:qs.reduce((n,t)=>n+(norm(e.title+" "+e.tags+" "+e.body).includes(t)?1:0),0)})).filter(e=>e.score>0).sort((a,b)=>b.score-a.score).slice(0,5),dict=Object.entries(window.northStarDictionary||{}).map(([word,definition])=>({word,definition,score:qs.reduce((n,t)=>n+(norm(word+" "+definition).includes(t)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
+const passages=hits.slice(0,8);const sourceCount=passages.length+ency.length+dict.length;
+host.innerHTML='<div class="question-summary"><span class="knowledge-kind">LOCAL QUESTION EXPLORER</span><h2>'+esc(query)+'</h2><p>'+(sourceCount?'I found '+sourceCount+' relevant local source items. These are evidence and reference matches, not a generated answer. Read the excerpts, compare sources, and follow the citations.':'No matching passages or starter reference entries found. Try simpler keywords or index your imported PDFs first.')+'</p></div>'+
+(passages.length?'<h3>Evidence in your books</h3>'+passages.map(p=>'<article class="knowledge-node"><div class="knowledge-kind">PDF PASSAGE · relevance '+p.score.toFixed(1)+'</div><h3>'+esc(p.title)+' · pages '+p.pageFrom+(p.pageTo!==p.pageFrom?"–"+p.pageTo:"")+'</h3><p class="knowledge-excerpt">'+esc(excerpt(p.text,query))+'</p><p class="knowledge-source">Local imported PDF. Passage index stores the source page span. Search ranking is lexical.</p><button data-open-pdf="'+esc(p.bookId)+'">Open source book</button></article>').join(""):'')+
+(ency.length?'<h3>Starter encyclopedia references</h3>'+ency.map(e=>'<article class="knowledge-node"><div class="knowledge-kind">NORTH STAR STARTER REFERENCE</div><h3>'+esc(e.title)+'</h3><p>'+esc(e.body)+'</p><p class="knowledge-source">Original North Star prototype content; short starter reference, not a full encyclopedia entry.</p></article>').join(""):'')+
+(dict.length?'<h3>Dictionary matches</h3>'+dict.map(d=>'<article class="knowledge-node"><h3>'+esc(d.word)+'</h3><p>'+esc(d.definition)+'</p><p class="knowledge-source">North Star starter word bank.</p></article>').join(""):'')+
+'<p class="question-caveat">This prototype retrieves text by keyword overlap and exact phrase evidence. It does not yet synthesize, verify contradictions, infer causal explanations, or understand the full context of a book. A future answer engine must cite evidence and clearly separate source statements from its own explanation.</p>';
+host.querySelectorAll("[data-open-pdf]").forEach(b=>b.onclick=()=>window.openBook&&window.openBook(b.dataset.openPdf))}
+$("questionGo")?.addEventListener("click",()=>ask($("questionInput").value));$("questionInput")?.addEventListener("keydown",e=>{if(e.key==="Enter")ask(e.target.value)});window.NorthStarQuestionExplorer={ask,version:"0.1"};
+})();
