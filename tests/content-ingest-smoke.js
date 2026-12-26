@@ -1,5 +1,5 @@
 const fs=require("fs"),vm=require("vm"),assert=require("assert");
-const removedSelectors=[],removedNodes=[];const context={window:{},DOMParser:class{parseFromString(s,type){return {body:{innerText:s.replace(/<[^>]+>/g," "),textContent:s},documentElement:{textContent:s},title:"Test page",querySelector(selector){return selector==="parsererror"&&s.includes("MALFORMED_XML")?{}:null},querySelectorAll(selector){removedSelectors.push(selector);return ["script","style","nav","header","footer","iframe"].map(tag=>({remove(){removedNodes.push(tag)}}))}}}},console};
+const removedSelectors=[],removedNodes=[];const context={window:{},DOMParser:class{parseFromString(s,type){return {body:{innerText:s.replace(/<[^>]+>/g," "),textContent:s},documentElement:{textContent:s},title:"Test page",querySelector(selector){return selector==="parsererror"&&s.includes("MALFORMED_XML")?{}:null},querySelectorAll(selector){removedSelectors.push(selector);return ["script","style","nav","header","footer","iframe","form"].map(tag=>({remove(){removedNodes.push(tag)}}))}}}},console};
 vm.runInNewContext(fs.readFileSync("content-ingest.js","utf8"),context);
 (async()=>{
  const api=context.window.NorthStarIngest;
