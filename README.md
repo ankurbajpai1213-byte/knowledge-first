@@ -106,3 +106,8 @@ The 29-book prototype catalogue's broad shelf bands are explicitly marked provis
 Connected Knowledge now has a question exploration panel. It searches locally indexed PDF passages plus the built-in North Star starter encyclopedia and dictionary. It displays source excerpts, title and page spans, and lets the user open the source PDF. It explicitly reports when no local evidence is found.
 
 This is **retrieval, not answer generation**: it uses keyword overlap and phrase evidence. It does not yet synthesize an answer, resolve conflicting claims, infer causality, understand context beyond retrieved passages, or provide a semantic embedding search. The interface states this limitation rather than presenting retrieved snippets as a definitive answer. The module runs against local IndexedDB and does not upload book text.
+
+
+## Age-shelf browsing filter
+
+The My Books catalogue now lets users browse broad age bands using a simple shelf filter. This filter is intentionally only a way to navigate the sample catalogue; it is not a child-safety recommendation or a suitability verdict. Individual content maturity, reading difficulty, and adult-guidance assessments remain distinct fields and must be completed title by title before this can guide real child reading decisions.
