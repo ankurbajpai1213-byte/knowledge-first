@@ -3,7 +3,7 @@ const context={window:{},DOMParser:class{parseFromString(s){return {body:{innerT
 vm.runInNewContext(fs.readFileSync("content-ingest.js","utf8"),context);
 (async()=>{
  const api=context.window.NorthStarIngest;
- assert(["epub","docx","odt","fb2"].every(x=>api.formats.includes(x)),"EPUB/DOCX/ODT/FB2 adapters advertised");
+ assert(["epub","docx","odt","fb2"].every(x=>api.formats.includes(x)),"EPUB/DOCX/ODT/FB2 adapters advertised");\n assert.equal(api.resolveZipPath("OPS","../Text/chapter.xhtml"),"Text/chapter.xhtml","EPUB relative path resolves across parent folders");\n assert.equal(api.resolveZipPath("OPS","chapter.xhtml#section-1"),"OPS/chapter.xhtml","EPUB fragment is removed from ZIP entry path");
  const txt=await api.extract({name:"notes.txt",text:async()=>"  Stars form in clouds.\\n  "});
  assert.equal(txt.format,"txt");assert(txt.pages[0].text.includes("Stars form in clouds."));
  const md=await api.extract({name:"book.md",text:async()=>"A chapter about curiosity"});
