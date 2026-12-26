@@ -18,16 +18,16 @@ async function extract(file){
   let text=await file.text();if(ext==="rtf")text=text.replace(/\\par[d]?/g," ").replace(/\\'[0-9a-f]{2}/gi," ").replace(/\\[a-z]+-?\\d* ?/gi," ").replace(/[{}]/g," ");
   return {format:ext,pages:[{page:1,text:text.replace(/\s+/g," ").trim()}],title:file.name};
  }
- if(ext==="html"||ext==="htm"||ext==="xhtml"){
+ if(ext==="fb2"){const xml=await file.text(),doc=new DOMParser().parseFromString(xml,"application/xml");if(doc.querySelector("parsererror"))throw Error("Malformed FictionBook XML");const text=doc.querySelector("body")?.textContent||doc.documentElement.textContent||"";return {format:"fb2",pages:[{page:1,text:text.replace(/\\s+/g," ").trim()}],title:file.name}}\n if(ext==="html"||ext==="htm"||ext==="xhtml"){
   const doc=new DOMParser().parseFromString(await file.text(),"text/html");doc.querySelectorAll("script,style,nav,header,footer,iframe").forEach(n=>n.remove());return {format:"html",pages:[{page:1,text:(doc.body?.innerText||doc.body?.textContent||"").replace(/\s+/g," ").trim()}],title:doc.title||file.name};
  }
- if(ext==="epub"||ext==="docx"){
+ if(ext==="epub"||ext==="docx"||ext==="odt"){
   if(!window.JSZip)throw Error("ZIP document engine unavailable. Install while online once or choose TXT/PDF.");
   const zip=await JSZip.loadAsync(file);
   if(ext==="docx"){const entry=zip.file("word/document.xml");if(!entry)throw Error("DOCX has no word/document.xml");const xml=await entry.async("text");const spaced=xml.replace(/<\/w:p>/g," ").replace(/<\/w:tab>/g," ").replace(/<\/w:br>/g," ");return {format:"docx",pages:[{page:1,text:xmlText(spaced).replace(/\s+/g," ").trim()}],title:file.name}}
   const c=zip.file("META-INF/container.xml");if(!c)throw Error("EPUB container.xml missing");const container=await c.async("text"),root=new DOMParser().parseFromString(container,"application/xml"),opfPath=root.querySelector("rootfile")?.getAttribute("full-path");if(!opfPath)throw Error("EPUB package path not found");const opf=await zip.file(opfPath)?.async("text");if(!opf)throw Error("EPUB package document missing");const packageDoc=new DOMParser().parseFromString(opf,"application/xml"),manifest=new Map();packageDoc.querySelectorAll("manifest item").forEach(i=>manifest.set(i.getAttribute("id"),i.getAttribute("href")));const spine=[...packageDoc.querySelectorAll("spine itemref")].map(i=>manifest.get(i.getAttribute("idref"))).filter(Boolean);const base=opfPath.includes("/")?opfPath.slice(0,opfPath.lastIndexOf("/")+1):"";let pages=[],n=0;for(const href of spine){const path=(base+href).replace(/\/[^/]+\/\.\.\//g,"/"),entry=zip.file(path)||zip.file(href);if(!entry)continue;const html=await entry.async("text"),doc=new DOMParser().parseFromString(html,"text/html");doc.querySelectorAll("script,style,nav").forEach(x=>x.remove());const text=(doc.body?.innerText||doc.body?.textContent||"").replace(/\s+/g," ").trim();if(text)pages.push({page:++n,text})}if(!pages.length)throw Error("No readable text found in EPUB spine");return {format:"epub",pages,title:file.name};
  }
- throw Error("Unsupported format ."+ext+". Supported: PDF, EPUB, DOCX, HTML, TXT, Markdown, CSV and RTF.");
+ throw Error("Unsupported format ."+ext+". Supported: PDF, EPUB, DOCX, ODT, FB2, HTML, TXT, Markdown, CSV and RTF.");
 }
-window.NorthStarIngest={extract,formats:["pdf","epub","docx","html","htm","xhtml","txt","md","markdown","csv","rtf"],version:"0.1"};
+window.NorthStarIngest={extract,formats:["pdf","epub","docx","odt","fb2","html","htm","xhtml","txt","md","markdown","csv","rtf"],version:"0.1"};
 })();
