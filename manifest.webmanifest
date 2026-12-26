@@ -1,0 +1,12 @@
+{
+ "name":"North Star — Offline Hub",
+ "short_name":"North Star",
+ "description":"A quiet, offline-first place to read and explore knowledge.",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#f6f5f0",
+ "theme_color":"#f7f6f0",
+ "orientation":"any",
+ "categories":["education","books","reference"]
+}
